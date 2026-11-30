@@ -27,8 +27,9 @@ title: Wallet Utvecklarportal
 </div>
 
 Detta är navet för dig som vill förstå, integrera och testa lösningar mot det svenska plånbokssystemet (EUDI Wallet).
-Portalen riktar sig till utvecklare och förlitande parter som vill ansluta sina tjänster eller prova på tekniken bakom
-den statliga identitetsplånboken.
+Portalen riktar sig till utvecklare,
+förlitande parter och utfärdare som vill ansluta sina tjänster eller prova på tekniken bakom den statliga
+identitetsplånboken.
 
 ## Mål & Vision
 
@@ -74,6 +75,8 @@ Det svenska plånbokssystemet består av fem centrala delar som samverkar för e
   betaversionen och hämtar ditt första test-ID.
 * [**Anslut som förlitande part**](pages/anslutning-fp.md) – Steg-för-steg för dig som vill integrera din tjänst som
   förlitande part.
+* [**Anslut som utfärdare**](pages/anslutning-issuer.md) – Du bygger en tjänst som utfärdar attributsintyg till
+  plånboken.
 * [**Teknisk Referens: Standarder & Profiler**](pages/standarder-och-profiler.md) – Läs mer om de öppna standarder
   (t.ex. OpenID4VCI, SD-JWT) som ekosystemet bygger på.
 * [**Ordlista**](pages/ordlista.md) – En ordlista med de vanligast förekommande termerna och begreppen

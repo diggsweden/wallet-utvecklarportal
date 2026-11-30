@@ -12,6 +12,7 @@ title: "Anslut som förlitande part"
 **Roll:** Denna guide riktar sig till **förlitande parter** (Relying Parties) som vill ansluta sina tjänster till det
 svenska plånbokssystemet.
 En förlitande part är den organisation eller tjänst som tar emot och verifierar digitala intyg från användarens plånbok.
+Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md).
 
 > **Obs:** Denna anslutningsguide avser **Diggs plånboksapp**
 > som använder sig av **Testplattform för digital identitetsplånbok**
@@ -37,12 +38,8 @@ En förlitande part är den organisation eller tjänst som tar emot och verifier
   ([List of Trusted Entities](https://wallet.sandbox.digg.se/trust-source/signed/trusted-entities.json),
   se även [Tillitsramverk & Tillitslistor](standarder-och-profiler.md#tillitsramverk--tillitslistor-lote)).
 
-  - För att kontrollera PID:
-    tjänstetyperna `http://uri.etsi.org/19602/SvcType/PID/Issuance` och
-    `http://uri.etsi.org/19602/SvcType/PID/Revocation`.
-  - För att kontrollera plånboksattesteringar:
-    tjänstetyperna `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance` och
-    `http://uri.etsi.org/19602/SvcType/WalletSolution/Revocation`.
+  - Tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`, för att kontrollera PID.
+  - Tjänstetypen `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`, för att kontrollera plånboksattesteringar.
 
 - **Vitlistning** I dagsläget har diggs plånbok ingen vitlista för betrodda tjänster utan litar på alla.
 

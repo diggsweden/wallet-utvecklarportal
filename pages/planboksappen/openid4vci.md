@@ -13,7 +13,7 @@ description: Plånboksappens stöd för OpenID for Verifiable Credential Issuanc
 Denna sida beskriver vilka delar av
 [OpenID for Verifiable Credential Issuance (OpenID4VCI)](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html)
 som plånboksappen stöder i dagsläget.
-Den vänder sig till dig som bygger en utfärdare.
+Den vänder sig till dig som bygger en utfärdare, se [Anslut som utfärdare](../anslutning-issuer.md).
 
 Tekniska termer från specifikationen behålls på engelska för att undvika tvetydigheter.
 

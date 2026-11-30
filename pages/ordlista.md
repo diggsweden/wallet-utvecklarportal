@@ -35,6 +35,8 @@ Certifikatmaterial
   ett åtkomstcertifikat och ett registreringscertifikat.
   För förlitande parter levereras åtkomstcertifikatet i en `.p12`-fil,
   tillsammans med dess privata nyckel och certifikatkedja.
+  För utfärdare är certifikatet i `.p12`-filen ett signeringscertifikat,
+  som även används för att signera utfärdarens metadata.
 
 Digital plånbok (EUDI Wallet)
 : Den mobila applikationen där en användare förvarar,
