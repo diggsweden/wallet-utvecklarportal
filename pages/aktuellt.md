@@ -44,17 +44,29 @@ Vi har inga kända driftstörningar.
 
 ## Kommande händelser
 
-Vi har för nuvarande inga kommande händelser att informera om.
-
-<!--
 <div class="card" role="note">
-  <header>Planerat underhåll · 3 oktober klockan 09:00-10:00</header>
+  <header>2026-12-07 - 2026-12-11</header>
   <main>
-    <div class="title">Underhåll av verifieringstjänsten</div>
-    <p>Korta avbrott kan förekomma. Ingen åtgärd krävs för anslutna testare</p>
+    <div class="title">Uppdatering av testplattformen</div>
+    <p>
+      Under vecka 50 gör vi uppdateringar i testplattformen kopplade till förändringar av hostnamn och certifikathantering.
+      Det innebär att vi har uppdaterad information på utvecklarportalen och som ansluten aktör och testare av
+      plånboksappen behöver ni göra följande:
+    </p>
+    <ul>
+      <li>Ladda ner nya accesscertifikat och registreringscertifikat.</li>
+      <li>
+        Uppdatera e-tjänstens konfiguration så att den hämtar testplattformens tillitslista (List of Trusted Entities, LoTE)
+        från den nya adressen.
+      </li>
+      <li>Uppdatera plånboksappen</li>
+    </ul>
+    <p>
+      Under arbetet kan det uppstå tillfälliga störningar. Om något inte fungerar när ni testar med plånboksappen, försök igen
+      en stund senare.
+    </p>
   </main>
 </div>
--->
 
 ## Tidigare händelser
 
