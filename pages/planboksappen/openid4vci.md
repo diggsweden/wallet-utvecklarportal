@@ -69,7 +69,7 @@ Stöds ej.
 
 ### 1.3 Djuplänkning {#djuplankning}
 
-Appen tar emot en credential offer via länkar med följande URL-scheman:
+Appen tar emot ett erbjudande om intyg (credential offer) via länkar med följande URL-scheman:
 
 - `openid-credential-offer://`
 - `haip-vci://`

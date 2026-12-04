@@ -55,7 +55,7 @@ Det beskriver ekosystemet i produktion, och testplattformen följer det inte, se
 
 | Område | Stöds | Stöds inte |
 | :--- | :--- | :--- |
-| **Protokoll** | OpenID4VCI med authorization code | Pre-authorized code (en credential offer med en engångskod, så att användaren inte loggar in i flödet), uppskjutet utfärdande (intyget hämtas vid ett senare tillfälle), HAIP |
+| **Protokoll** | OpenID4VCI med authorization code | Pre-authorized code (ett erbjudande om intyg (credential offer) med en engångskod, så att användaren inte loggar in i flödet), uppskjutet utfärdande (intyget hämtas vid ett senare tillfälle), HAIP |
 | **Intygsformat** | `dc+sd-jwt` | `mso_mdoc` |
 | **Utfärdarens metadata** | Signerad metadata med registreringscertifikat. Appen godtar även osignerad metadata. | |
 | **Certifikatmaterial** | Gemensamt, publikt material för alla utfärdare | Eget certifikat för varje utfärdare, registrering |
@@ -120,7 +120,7 @@ kan underlätta detta.
   se [OpenID4VCI-stöd](planboksappen/openid4vci.md#signerad-metadata).
   Ett registreringscertifikat som skickas med behöver vara betrott via tillitslistan och giltigt,
   även när metadatan är osignerad.
-  Annars avvisar appen en credential offer från utfärdaren.
+  Annars avvisar appen ett erbjudande om intyg från utfärdaren.
 - **Nätverksåtkomst:** Utfärdaren och dess auktoriseringsserver ska kunna nås från telefonen över internet.
 - **Plånboksappen:** Installerad och uppstartad enligt [Prova plånboksappen](planboksappen/prova-planboksappen.md).
 - **Tillit till tillitslistan:** En förlitande part som verifierar intyget behöver lita på testplattformens
@@ -216,7 +216,7 @@ Formatet för signerad metadata och för svaret på en credential request beskri
 
 ### Steg 5: Testa med plånboksappen
 
-1. **Skapa en credential offer** i din utfärdare, med `credential_configuration_id` för intyget.
+1. **Skapa ett erbjudande om intyg** i din utfärdare, med `credential_configuration_id` för intyget.
 2. **Öppna den i appen.**
    Antingen:
    - skanna QR-koden med **Skanna QR-kod** i appens plusmeny, eller
@@ -252,7 +252,8 @@ Type metadata för Learning Credential publiceras av testutfärdaren:
 ### Hämta Learning Credential
 
 1. Öppna testutfärdarens webbsida [wallet.sandbox.digg.se/pid-issuer](https://wallet.sandbox.digg.se/pid-issuer/),
-   kryssa i `urn:eu.europa.ec.eudi:learning:credential:1:dc+sd-jwt-compact` och välj att generera en credential offer.
+   kryssa i `urn:eu.europa.ec.eudi:learning:credential:1:dc+sd-jwt-compact` och välj att generera ett erbjudande om
+   intyg.
    Sidan visar en QR-kod och en länk som börjar med `openid-credential-offer://`.
    Intyg av olika kategorier, till exempel PID och Learning Credential, kan inte väljas tillsammans.
 2. Öppna den i appen som i [Steg 5](#steg-5-testa-med-plånboksappen).

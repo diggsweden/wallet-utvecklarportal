@@ -44,6 +44,14 @@ Digital plånbok (EUDI Wallet)
 : **Källa:**
   [EUDI ARF, avsnitt 4.3.2 – Components of a Wallet Unit](https://eudi.dev/3.0.0/main/04-high-level-architecture/#432-components-of-a-wallet-unit)
 
+Erbjudande om intyg (Credential Offer)
+: Det som en utfärdare skickar till plånboken för att erbjuda ett intyg.
+  Det anger utfärdaren och vilka intyg som erbjuds, och kan innehålla uppgifter som behövs för att hämta dem.
+  Det levereras som en länk eller QR-kod som plånboksappen öppnar, med schemat `openid-credential-offer://`.
+  I tekniska sammanhang används den engelska termen *credential offer*, som i specifikationen OpenID4VCI.
+: **Källa:**
+  [OpenID4VCI, avsnitt 4.1 – Credential Offer](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#name-credential-offer)
+
 EUDI Wallet Reference Framework (ARF)
 : *European Digital Identity Architecture and Reference Framework*.
   Det övergripande europeiska ramverket som anger gemensamma standarder,
