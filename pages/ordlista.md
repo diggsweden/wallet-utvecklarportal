@@ -52,7 +52,10 @@ EUDI Wallet Reference Framework (ARF)
   [EUDI Architecture and Reference Framework (ARF)](https://eudi.dev/latest/architecture-and-reference-framework-main/)
   och dess [GitHub-arkiv](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework)
 
-Förlitande part (Relying Party)
+FP
+: Förkortning av förlitande part, se Förlitande part.
+
+Förlitande part (FP, Relying Party)
 : I ARF och i portalen en tjänsteleverantör som begär och tar emot attribut från plånboken.
   Den organisation eller e-tjänst som tar emot och verifierar digitala intyg från användarens digitala plånbok för att
   till exempel identifiera en person eller kontrollera ett attribut.

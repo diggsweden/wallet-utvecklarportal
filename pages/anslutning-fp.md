@@ -24,17 +24,16 @@ Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md
 
 - **OpenID4VP-stöd:** Er tjänst följer OpenID4VP (se vad vår app stödjer under
   [Stöd för OpenID4VP](planboksappen/openid4vp.md)).
-- **Åtkomstcertifikat och registreringscertifikat från Digg:** Verifieraren behöver ett åtkomstcertifikat för att
-  signera förfrågningar och ett registreringscertifikat att skicka med i dem.
+- **Åtkomstcertifikat och registreringscertifikat från Digg:** FP:n behöver ett åtkomstcertifikat för att signera
+  förfrågningar och ett registreringscertifikat att skicka med i dem.
 - **Nätverksåtkomst:** Åtkomst till Testplattform för digital identitetsplånbok (publik på internet) från app och
   telefon.
-- **Betrodd HTTPS-domän:** Trafik mellan telefonen och er verifierare måste gå via en av android/ios betrodd
-  HTTPS-domän.
+- **Betrodd HTTPS-domän:** Trafik mellan telefonen och er FP måste gå via en av android/ios betrodd HTTPS-domän.
   - Plånboksappen **kräver strikt HTTPS (`https://`)** för alla presentationsadresser (`request_uri` och `DirectPost`).
     Okrypterad `http://` avvisas av säkerhetsskäl av appen.
   - Vid lokal utveckling och testning mot en fysisk mobiltelefon kan ni använda en HTTPS-tunnel,
     till exempel Cloudflare Tunnel.
-- **Tillit till LoTE:** Verifieraren behöver lita på testplattformens tillitslista
+- **Tillit till LoTE:** FP:n behöver lita på testplattformens tillitslista
   ([List of Trusted Entities](https://wallet.sandbox.digg.se/trust-source/signed/trusted-entities.json),
   se även [Tillitsramverk & Tillitslistor](standarder-och-profiler.md#tillitsramverk--tillitslistor-lote)).
 
@@ -91,8 +90,8 @@ De CA:er som utfärdar materialet är betrodda via
    - `address.locality`
    - `address.country`
 
-3. **Konfigurera den publika HTTPS-adressen:** Ange verifierarens publika adress så att plånboksappen kan hämta
-   förfrågningar och skicka presentationer dit.
+3. **Konfigurera den publika HTTPS-adressen:** Ange FP:ns publika adress så att plånboksappen kan hämta förfrågningar
+   och skicka presentationer dit.
    Adressen behöver ett betrott HTTPS-certifikat.
    Åtkomstcertifikatet används för signering och ersätter inte HTTPS-certifikatet.
 
@@ -111,7 +110,7 @@ Framöver behöver ni beställa åtkomst- och registreringscertifikat för er eg
    - Gå till er tjänst i en webbläsare och starta ett presentationsflöde.
    - Skanna QR-koden eller öppna OpenID4VP-länken i telefonen för att öppna Diggs plånboksapp.
    - Granska de begärda uppgifterna i appen och tryck **Godkänn / Skicka**.
-   - Verifierarens callback tar emot presentationen och uppgifterna verifieras.
+   - FP:ns callback tar emot presentationen och uppgifterna verifieras.
 
 ---
 

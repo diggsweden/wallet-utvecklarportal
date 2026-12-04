@@ -42,7 +42,7 @@ tjänster till infrastrukturen för digitala identiteter.
 För att kunna följa instruktionerna på denna sida och integrera mot Testplattform för digital identitetsplånbok behöver
 du:
 
-* En miljö för att köra **Docker-containrar** (om du vill sätta upp en egen verifierare).
+* En miljö för att köra **Docker-containrar** (om du vill sätta upp en egen förlitande part).
 * En smartphone (**iOS eller Android**) för att testa mobilappen.
 
 ## Ekosystemets komponenter
