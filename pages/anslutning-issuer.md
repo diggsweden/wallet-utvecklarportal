@@ -16,7 +16,9 @@ En utfärdare är den organisation eller tjänst som utfärdar digitala intyg ti
 Guiden avser **Diggs plånboksapp** och **testplattformen** för test och utveckling.
 Guiden beskriver [typerna av utfärdande](#typer-av-utfärdande),
 [stöd för utfärdande i testplattformen](#stöd-för-utfärdande-i-testplattformen) och [hur du ansluter](#så-ansluter-du).
-Vill du verifiera intyg, se [Anslut som förlitande part](anslutning-fp.md).
+Vill du verifiera intyg som förlitande part (FP), se [Anslut som förlitande part](anslutning-fp.md).
+I testplattformen finns också Diggs förlitande part (Diggs FP).
+Det är en testtjänst som du kan använda för att verifiera intyg.
 
 ---
 
@@ -63,8 +65,12 @@ Det beskriver ekosystemet i produktion, och testplattformen följer det inte, se
 | Vad du vill testa | Learning Credential | Egen intygstyp |
 | :--- | :--- | :--- |
 | Hämta intyget till plånboksappen | ✅ | ✅ |
-| Verifiera i demo-verifier | ✅ | ❌ |
-| Verifiera med en egen förlitande part | ❌ | ❌ |
+| Verifiera med Diggs FP | ✅ | ❌ |
+| Verifiera med en extern FP | ❌ | ❌ |
+
+En extern FP kan inte verifiera ett Learning Credential eller en egen intygstyp,
+eftersom registreringscertifikatet som Digg tillhandahåller bara täcker PID.
+Se [Varför kan inte alla intyg verifieras?](#varför-kan-inte-alla-intyg-verifieras).
 
 Du kan hämta ett Learning Credential från [Diggs testutfärdare](#prova-med-diggs-testutfärdare) eller från en egen
 utfärdare, se [Så ansluter du](#så-ansluter-du).
@@ -73,7 +79,7 @@ Om du funderar på hur du testar PID, se [Prova plånboksappen](planboksappen/pr
 ### Begränsningar
 
 - **Verifiering.**
-  Demo-verifier stödjer bara PID och Learning Credential, och ett intyg av en egen typ kan inte presenteras.
+  Diggs FP stödjer bara PID och Learning Credential, och ett intyg av en egen typ kan inte presenteras.
   Se [Varför kan inte alla intyg verifieras?](#varför-kan-inte-alla-intyg-verifieras).
 - **Ingen skillnad mellan typerna.**
   Testplattformen gör ingen skillnad mellan QEAA, PuB-EAA och EAA.
@@ -93,13 +99,14 @@ Om du funderar på hur du testar PID, se [Prova plånboksappen](planboksappen/pr
 
 Två saker avgör om ett intyg kan verifieras:
 
-- **Den förlitande partens registreringscertifikat måste täcka intygstypen.**
+- **FP:s registreringscertifikat måste täcka intygstypen.**
   Appen kräver ett registreringscertifikat i varje förfrågan och avvisar förfrågan om typen eller claims inte täcks,
   till exempel med "Credential type of query … is not registered".
-  Certifikaten som Digg tillhandahåller för förlitande parter gäller bara PID.
-  Jobbcentralen kan begära Learning Credential, men Digg tillhandahåller inget sådant certifikat för externa.
-- **Den förlitande parten måste lita på utfärdarens CA.**
-  Demo-verifier godtar intyg som är signerade med certifikatmaterialet för utfärdare,
+  Certifikaten som Digg tillhandahåller för FP gäller bara PID.
+  Jobbcentralen kan begära Learning Credential,
+  men Digg tillhandahåller för tillfället inget sådant certifikat för externa FP.
+- **FP:n måste lita på utfärdarens CA.**
+  Diggs FP godtar intyg som är signerade med certifikatmaterialet för utfärdare,
   eftersom dess CA ligger i tillitslistan under tjänstetypen för PID-utfärdare.
 
 En tillitslista där externa själva kan lägga till godkända intygstyper i ett registreringscertifikat från en gemensam CA
@@ -202,7 +209,7 @@ Appen stödjer proof type `jwt`, och utfärdaren måste ange den i `proof_types_
 
 #### Intygets uppbyggnad
 
-Ett Learning Credential med följande innehåll tas emot av plånboksappen och verifieras av demo-verifier:
+Ett Learning Credential med följande innehåll tas emot av plånboksappen och verifieras av Diggs FP:
 
 | Del | Innehåll |
 | :--- | :--- |
@@ -230,13 +237,13 @@ Intyget ska nu synas i appen.
 ### Steg 6: Verifiera intyget
 
 Du kan verifiera ett Learning Credential från en egen utfärdare, som signerar med certifikatmaterialet för utfärdare,
-i demo-verifier.
+med Diggs FP.
 Intyget behöver ha följande:
 
 - **VCT:** `urn:eu.europa.ec.eudi:learning:credential:1`.
 - **Attribut (claims):** `given_name`, `family_name`, `achievement_title` och `assessment_grade`.
 
-Följ sedan stegen under [Verifiera Learning Credential i demo-verifier](#verifiera-learning-credential-i-demo-verifier).
+Följ sedan stegen under [Verifiera Learning Credential med Diggs FP](#verifiera-learning-credential-med-diggs-fp).
 
 ---
 
@@ -259,10 +266,9 @@ Type metadata för Learning Credential publiceras av testutfärdaren:
 2. Öppna den i appen som i [Steg 5](#steg-5-testa-med-plånboksappen).
 3. Logga in som en av testanvändarna, ange PIN-koden och godkänn intyget.
 
-### Verifiera Learning Credential i demo-verifier
+### Verifiera Learning Credential med Diggs FP
 
-1. Öppna [Jobbcentralen i demo-verifier](https://wallet.sandbox.digg.se/demo-verifier/jobbcentralen) i datorns
-   webbläsare.
+1. Öppna [Jobbcentralen i Diggs FP](https://wallet.sandbox.digg.se/demo-verifier/jobbcentralen) i datorns webbläsare.
 2. Välj **Visa ditt intyg**.
    Sidan visar en QR-kod.
 3. Skanna QR-koden med **Skanna QR-kod** i appens plusmeny.
@@ -285,7 +291,7 @@ För tekniska frågor och hjälp med anslutningsprocessen och testplattformen, k
 
 - **Huvudprojekt:** [diggsweden/wallet-ecosystem](https://github.com/diggsweden/wallet-ecosystem),
   med Compose-filer för att starta plånboksmiljöns tjänster lokalt, bland annat EU:s referensutfärdare och Keycloak.
-- **Förlitande part:** [Anslut som förlitande part](anslutning-fp.md)
+- **FP:** [Anslut som förlitande part](anslutning-fp.md)
 - **Appens stöd:** [OpenID4VCI-stöd](planboksappen/openid4vci.md)
 - **Tekniska standarder:** [Standarder & Profiler](standarder-och-profiler.md) (OpenID4VP, OpenID4VCI, SD-JWT VC).
 - **EUDIW-dokumentation:** [eudi-doc-architecture-and-reference-framework](https://eudi.dev/latest/)

@@ -11,7 +11,8 @@ title: "Anslut som förlitande part"
 
 **Roll:** Denna guide riktar sig till **förlitande parter** (Relying Parties) som vill ansluta sina tjänster till det
 svenska plånbokssystemet.
-En förlitande part är den organisation eller tjänst som tar emot och verifierar digitala intyg från användarens plånbok.
+En förlitande part (FP) är den organisation eller tjänst som tar emot och verifierar digitala intyg från användarens
+plånbok.
 Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md).
 
 > **Obs:** Denna anslutningsguide avser **Diggs plånboksapp**
@@ -129,6 +130,6 @@ För en djupare förståelse av plånbokssystemet:
 
 - **Huvudprojekt:** [diggsweden/wallet-ecosystem](https://github.com/diggsweden/wallet-ecosystem),
   med Compose-filer för att starta plånboksmiljöns tjänster lokalt,
-  bland annat Diggs demo-verifier och EU:s referensverifierare.
+  bland annat Diggs förlitande part i testplattformen och EU:s referensverifierare.
 - **Tekniska standarder:** [Standarder & Profiler](standarder-och-profiler.md) (OpenID4VP, OpenID4VCI, SD-JWT VC).
 - **EUDIW-dokumentation:** [eudi-doc-architecture-and-reference-framework](https://eudi.dev/latest/)
