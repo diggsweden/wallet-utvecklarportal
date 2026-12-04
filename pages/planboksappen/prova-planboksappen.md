@@ -87,7 +87,8 @@ Du kan utföra testet på två olika sätt:
 
 #### Alternativ 1: Utför hela flödet på samma mobila enhet
 
-1. Öppna [Vaccincentralen](https://wallet-verifier-test-web.interop.pub.testplattformen.wallet.digg.se/demo-verifier/vaccincentralen)
+1. Öppna
+   [Vaccincentralen](https://wallet-verifier-test-web.interop.pub.testplattformen.wallet.digg.se/demo-verifier/vaccincentralen)
    i webbläsaren på mobilen där plånboksappen är installerad.
 2. Klicka på **Logga in med din digitala plånbok**.
 3. Klicka på **Starta inloggningen**.
@@ -100,7 +101,8 @@ Du kan utföra testet på två olika sätt:
 
 #### Alternativ 2: Besök tjänsten på en annan enhet (t.ex. PC) och skanna QR-kod
 
-1. Öppna [Vaccincentralen](https://wallet-verifier-test-web.interop.pub.testplattformen.wallet.digg.se/demo-verifier/vaccincentralen)
+1. Öppna
+   [Vaccincentralen](https://wallet-verifier-test-web.interop.pub.testplattformen.wallet.digg.se/demo-verifier/vaccincentralen)
    i webbläsaren på din dator eller en annan enhet.
 2. Klicka på **Logga in med din digitala plånbok**.
 3. Klicka på **Starta inloggningen**.
