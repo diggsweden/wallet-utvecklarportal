@@ -110,7 +110,8 @@ För att etablera och distribuera tillit i ekosystemet används standardiserade 
 
   * Tillitslistan publiceras som en kryptografiskt signerad JWS (JSON Web Signature) med algoritmen **ES256**.
   * I Testplattform för digital identitetsplånbok publiceras tillitslistan på
-    `<https://wallet.sandbox.digg.se/trust-source/signed/trusted-entities.json>` och konsumeras dynamiskt av
+    [trust-source](https://trust-source.interop.pub.testplattformen.wallet.digg.se/trust-source/signed/trusted-entities.json)
+    och konsumeras dynamiskt av
     tillitsvaliderare
     ([**eudi-srv-trust-validator**](https://github.com/eu-digital-identity-wallet/eudi-srv-trust-validator)).
 
