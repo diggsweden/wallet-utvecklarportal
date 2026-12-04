@@ -60,7 +60,7 @@ Det beskriver ekosystemet i produktion, och testplattformen följer det inte, se
 | **Protokoll** | OpenID4VCI med authorization code | Pre-authorized code (ett erbjudande om intyg (credential offer) med en engångskod, så att användaren inte loggar in i flödet), uppskjutet utfärdande (intyget hämtas vid ett senare tillfälle), HAIP |
 | **Intygsformat** | `dc+sd-jwt` | `mso_mdoc` |
 | **Utfärdarens metadata** | Signerad metadata med registreringscertifikat. Appen godtar även osignerad metadata. | |
-| **Certifikatmaterial** | Gemensamt, publikt material för alla utfärdare | Eget certifikat för varje utfärdare, registrering |
+| **Certifikatmaterial** | Gemensamt, publikt material för alla utfärdare | Eget certifikat för varje utfärdare, registreringsprocess |
 
 | Vad du vill testa | Learning Credential | Egen intygstyp |
 | :--- | :--- | :--- |
@@ -91,9 +91,10 @@ Om du funderar på hur du testar PID, se [Prova plånboksappen](planboksappen/pr
 - **Intygen är betrodda som PID.**
   CA:n för signeringscertifikatet finns i tillitslistan under tjänstetypen för PID-utfärdare.
   Det gäller även Diggs exempelintyg, som är signerat med PID-utfärdarens nyckel.
-  Tillitslistan har ingen tjänstetyp för utfärdare av attributsintyg.
+  Tillitslistan har ingen tjänstetyp för utfärdare av andra typer av attributsintyg.
 - **Publik signeringsnyckel.**
-  Alla som hämtar certifikatmaterialet kan signera intyg, även PID, med en CA som finns i tillitslistan.
+  Alla som hämtar certifikatmaterialet kan signera intyg, även PID,
+  där signeringscertifikatets CA finns i tillitslistan.
   En signatur i testplattformen visar därför inte vem som har utfärdat intyget.
 - **Testdata.**
   Intyg i testplattformen har ingen koppling till verkliga utbildningar eller personer.
@@ -112,8 +113,8 @@ Två saker avgör om ett intyg kan verifieras:
   Diggs FP godtar intyg som är signerade med certifikatmaterialet för utfärdare,
   eftersom dess CA ligger i tillitslistan under tjänstetypen för PID-utfärdare.
 
-En tillitslista där externa själva kan lägga till godkända intygstyper i ett registreringscertifikat från en gemensam CA
-kan underlätta detta.
+Båda hänger ihop med att det ännu inte finns något register där externa parter kan registrera sina tjänster och få ut
+certifikat.
 
 ---
 
@@ -131,17 +132,17 @@ kan underlätta detta.
   Ett registreringscertifikat som skickas med behöver vara betrott via tillitslistan och giltigt,
   även när metadatan är osignerad.
   Annars avvisar appen ett erbjudande om intyg från utfärdaren.
-- **Nätverksåtkomst:** Utfärdaren och dess auktoriseringsserver ska kunna nås från telefonen över internet.
+- **Nätverksåtkomst:** Utfärdaren och dess auktoriseringsserver ska kunna nås från telefonen,
+  till exempel över internet eller via en HTTPS-tunnel.
 - **Plånboksappen:** Installerad och uppstartad enligt [Prova plånboksappen](planboksappen/prova-planboksappen.md).
-- **Tillit till tillitslistan:** En förlitande part som verifierar intyget behöver lita på testplattformens
-  tillitslista, se [Anslut som förlitande part](anslutning-fp.md#krav).
+  Telefonen behöver också nå testplattformens tillitslista, som appen hämtar själv.
 
 ### Steg 2: Hämta certifikatmaterialet
 
 Digg tillhandahåller publikt certifikatmaterial för utfärdare.
 CA:n som utfärdat signeringscertifikatet finns i
 [testplattformens tillitslista (LoTE)](https://wallet.sandbox.digg.se/trust-source/signed/trusted-entities.json),
-under tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`, för PID-utfärdare.
+under tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`.
 
 - **Hämta och konfigurera .p12-filen:** Ladda ned
   [filen med signeringsnyckeln](https://wallet.sandbox.digg.se/trust-source/utvecklarportalen/issuer/issuer-signing-certificate.p12).
@@ -156,7 +157,8 @@ under tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`, för PID-u
 
 Materialet delas av alla som testar.
 Digg kan byta ut det.
-När materialet byts slutar intyg som är signerade med den gamla nyckeln att verifieras.
+När materialet eller tillitslistan uppdateras kan appen sluta ta emot intyg som är signerade med den gamla nyckeln,
+och en FP kan sluta betro redan utfärdade intyg.
 
 ### Steg 3: Konfigurera auktoriseringsservern
 
@@ -172,8 +174,8 @@ Utfärdarens auktoriseringsserver behöver fungera med plånboksappen:
 - **Flöde:** authorization code.
 - **PKCE:** Appen använder PKCE med `S256`.
 - **Klient-ID:** `wallet-dev`.
-- **Återgångsadress (redirect URI):** `wallet-app://authorize`.
-- **Scope:** Anger intygskonfigurationen ett scope begär appen det.
+- **Omdirigeringsadress (redirect URI):** `wallet-app://authorize`.
+- **Scope:** Om intygskonfigurationen anger ett scope begär appen det.
 - **Klientautentisering:** Om auktoriseringsserverns metadata anger stöd för `attest_jwt_client_auth` med
   signeringsalgoritmen `ES256`, skickar appen en WIA (Wallet Instance Attestation).
   Annars använder appen ingen klientautentisering.
