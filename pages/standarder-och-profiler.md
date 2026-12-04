@@ -84,14 +84,14 @@ För att säkerställa plånbokens integritet och skydda nycklar mot kopiering,
 definierar ARF tre centrala kryptografiska attesteringar:
 
 1. **WIA (Wallet Instance Attestation)**
-   * *Vad det är:* Ett intyg på applikationsnivå utfärdat av plånboksleverantören (Wallet Provider).
+   * *Vad det är:* Ett intyg på applikationsnivå utfärdat av plånbokstillhandahållaren (Wallet Provider).
    * *Syfte:* Attesterar att plånboksappen som är installerad på enheten är äkta,
      inte har modifierats och tillhör en certifierad plånbokslösning.
 2. **KA (Key Attestation)**
    * *Vad det är:* Ett intyg från hårdvaran (eller säker miljö) till plånboksappen.
    * *Syfte:* Bevisar för omvärlden att de privata nycklarna har genererats och skyddas inuti enhetens säkra
      hårdvarumodul (**WSCD** – *Wallet Secure Cryptographic Device*), till exempel ett Secure Element eller motsvarande.
-3. **WUA (Wallet Unit Attestation)**
+3. **WUA (Wallet Unit Attestation, plånboksenhetsintyg)**
    * *Vad det är:* Den sammanslagna attesteringen för hela plånboksenheten.
    * *Syfte:* Intygar att plånboksenheten (kombinationen av applikation/WIA och hårdvara/KA) uppfyller kraven i
      tillitsramverket.
@@ -106,7 +106,7 @@ För att etablera och distribuera tillit i ekosystemet används standardiserade 
 
 * **[ETSI TS 119 602](https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/01.01.01_60/ts_119602v010101p.pdf)** –
   *List of Trusted Entities (LoTE)*.
-  Definierar formatet för maskinläsbara tillitslistor för plånboksleverantörer och utfärdare.
+  Definierar formatet för maskinläsbara tillitslistor för plånbokstillhandahållare och utfärdare.
 
   * Tillitslistan publiceras som en kryptografiskt signerad JWS (JSON Web Signature) med algoritmen **ES256**.
   * I Testplattform för digital identitetsplånbok publiceras tillitslistan på

@@ -13,7 +13,7 @@ description: Plånboksappens stöd för OpenID for Verifiable Credential Issuanc
 Denna sida beskriver vilka delar av
 [OpenID for Verifiable Credential Issuance (OpenID4VCI)](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html)
 som plånboksappen stöder i dagsläget.
-Den vänder sig till dig som bygger en utfärdare.
+Den vänder sig till dig som bygger en utfärdare, se [Anslut som utfärdare](../anslutning-issuer.md).
 
 Tekniska termer från specifikationen behålls på engelska för att undvika tvetydigheter.
 
@@ -69,7 +69,7 @@ Stöds ej.
 
 ### 1.3 Djuplänkning {#djuplankning}
 
-Appen tar emot en credential offer via länkar med följande URL-scheman:
+Appen tar emot ett erbjudande om intyg (credential offer) via länkar med följande URL-scheman:
 
 - `openid-credential-offer://`
 - `haip-vci://`
@@ -116,7 +116,7 @@ Appen omdirigeras tillbaka till `wallet-app://authorize`.
 ### 3.2 Klientautentisering {#klientautentisering}
 
 Appen använder ingen klientautentisering (`client_id` är `wallet-dev`),
-eller plånboksattestering om auktoriseringsservern stödjer det.
+eller en WIA (Wallet Instance Attestation) om auktoriseringsservern stödjer det.
 
 ### 3.3 DPoP {#dpop}
 

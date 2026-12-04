@@ -11,7 +11,9 @@ title: "Anslut som förlitande part"
 
 **Roll:** Denna guide riktar sig till **förlitande parter** (Relying Parties) som vill ansluta sina tjänster till det
 svenska plånbokssystemet.
-En förlitande part är den organisation eller tjänst som tar emot och verifierar digitala intyg från användarens plånbok.
+En förlitande part (FP) är den organisation eller tjänst som tar emot och verifierar digitala intyg från användarens
+plånbok.
+Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md).
 
 > **Obs:** Denna anslutningsguide avser **Diggs plånboksapp**
 > som använder sig av **Testplattform för digital identitetsplånbok**
@@ -23,28 +25,25 @@ En förlitande part är den organisation eller tjänst som tar emot och verifier
 
 - **OpenID4VP-stöd:** Er tjänst följer OpenID4VP (se vad vår app stödjer under
   [Stöd för OpenID4VP](planboksappen/openid4vp.md)).
-- **Åtkomstcertifikat och registreringscertifikat från Digg:** Verifieraren behöver ett åtkomstcertifikat för att
-  signera förfrågningar och ett registreringscertifikat att skicka med i dem.
+- **Åtkomstcertifikat och registreringscertifikat från Digg:** FP:n behöver ett åtkomstcertifikat för att signera
+  förfrågningar och ett registreringscertifikat att skicka med i dem.
 - **Nätverksåtkomst:** Åtkomst till Testplattform för digital identitetsplånbok (publik på internet) från app och
   telefon.
-- **Betrodd HTTPS-domän:** Trafik mellan telefonen och er verifierare måste gå via en av android/ios betrodd
-  HTTPS-domän.
+- **Betrodd HTTPS-domän:** Trafik mellan telefonen och er FP måste gå via en av android/ios betrodd HTTPS-domän.
   - Plånboksappen **kräver strikt HTTPS (`https://`)** för alla presentationsadresser (`request_uri` och `DirectPost`).
     Okrypterad `http://` avvisas av säkerhetsskäl av appen.
   - Vid lokal utveckling och testning mot en fysisk mobiltelefon kan ni använda en HTTPS-tunnel,
     till exempel Cloudflare Tunnel.
-- **Tillit till LoTE:** Verifieraren behöver lita på testplattformens tillitslista
+- **Tillit till LoTE:** FP:n behöver lita på testplattformens tillitslista
   ([List of Trusted Entities](https://wallet.sandbox.digg.se/trust-source/signed/trusted-entities.json),
   se även [Tillitsramverk & Tillitslistor](standarder-och-profiler.md#tillitsramverk--tillitslistor-lote)).
 
-  - För att kontrollera PID:
-    tjänstetyperna `http://uri.etsi.org/19602/SvcType/PID/Issuance` och
-    `http://uri.etsi.org/19602/SvcType/PID/Revocation`.
-  - För att kontrollera plånboksattesteringar:
-    tjänstetyperna `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance` och
-    `http://uri.etsi.org/19602/SvcType/WalletSolution/Revocation`.
+  - Tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`, för att kontrollera PID.
+  - Tjänstetypen `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`, för att kontrollera plånboksenhetsintyg.
 
-- **Vitlistning** I dagsläget har diggs plånbok ingen vitlista för betrodda tjänster utan litar på alla.
+- **Ingen vitlista:** Plånboksappen har ingen lista över godkända tjänster.
+  Den godtar en FP som har ett åtkomstcertifikat och ett registreringscertifikat som är betrodda via tillitslistan,
+  och som begär sådant som registreringscertifikatet täcker.
 
 ---
 
@@ -94,8 +93,8 @@ De CA:er som utfärdar materialet är betrodda via
    - `address.locality`
    - `address.country`
 
-3. **Konfigurera den publika HTTPS-adressen:** Ange verifierarens publika adress så att plånboksappen kan hämta
-   förfrågningar och skicka presentationer dit.
+3. **Konfigurera den publika HTTPS-adressen:** Ange FP:ns publika adress så att plånboksappen kan hämta förfrågningar
+   och skicka presentationer dit.
    Adressen behöver ett betrott HTTPS-certifikat.
    Åtkomstcertifikatet används för signering och ersätter inte HTTPS-certifikatet.
 
@@ -114,7 +113,7 @@ Framöver behöver ni beställa åtkomst- och registreringscertifikat för er eg
    - Gå till er tjänst i en webbläsare och starta ett presentationsflöde.
    - Skanna QR-koden eller öppna OpenID4VP-länken i telefonen för att öppna Diggs plånboksapp.
    - Granska de begärda uppgifterna i appen och tryck **Godkänn / Skicka**.
-   - Verifierarens callback tar emot presentationen och uppgifterna verifieras.
+   - FP:ns callback tar emot presentationen och uppgifterna verifieras.
 
 ---
 
@@ -131,6 +130,6 @@ För en djupare förståelse av plånbokssystemet:
 
 - **Huvudprojekt:** [diggsweden/wallet-ecosystem](https://github.com/diggsweden/wallet-ecosystem),
   med Compose-filer för att starta plånboksmiljöns tjänster lokalt,
-  bland annat Diggs demo-verifier och EU:s referensverifierare.
+  bland annat Diggs förlitande part i testplattformen och EU:s referensverifierare.
 - **Tekniska standarder:** [Standarder & Profiler](standarder-och-profiler.md) (OpenID4VP, OpenID4VCI, SD-JWT VC).
 - **EUDIW-dokumentation:** [eudi-doc-architecture-and-reference-framework](https://eudi.dev/latest/)
