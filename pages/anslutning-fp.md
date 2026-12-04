@@ -40,7 +40,9 @@ Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md
   - Tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`, för att kontrollera PID.
   - Tjänstetypen `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`, för att kontrollera plånboksenhetsintyg.
 
-- **Vitlistning** I dagsläget har diggs plånbok ingen vitlista för betrodda tjänster utan litar på alla.
+- **Ingen vitlista:** Plånboksappen har ingen lista över godkända tjänster.
+  Den godtar en FP som har ett åtkomstcertifikat och ett registreringscertifikat som är betrodda via tillitslistan,
+  och som begär sådant som registreringscertifikatet täcker.
 
 ---
 
