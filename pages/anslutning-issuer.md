@@ -82,9 +82,9 @@ Om du funderar på hur du testar PID, se [Prova plånboksappen](planboksappen/pr
 - **Verifiering.**
   Diggs FP stödjer bara PID och Learning Credential, och ett intyg av en egen typ kan inte presenteras.
   Ett Learning Credential från en egen utfärdare kan verifieras i
-  [Jobbcentralen i Diggs FP](https://wallet.sandbox.digg.se/demo-verifier/jobbcentralen) om det är signerat med
-  certifikatmaterialet för utfärdare och har VCT `urn:eu.europa.ec.eudi:learning:credential:1` samt attributen
-  `given_name`, `family_name`, `achievement_title` och `assessment_grade`.
+  [Jobbcentralen i Diggs FP](https://wallet-verifier-test-web.interop.pub.testplattformen.wallet.digg.se/demo-verifier/jobbcentralen)
+  om det är signerat med certifikatmaterialet för utfärdare och har VCT `urn:eu.europa.ec.eudi:learning:credential:1`
+  samt attributen `given_name`, `family_name`, `achievement_title` och `assessment_grade`.
   Se [Varför kan inte alla intyg verifieras?](#varför-kan-inte-alla-intyg-verifieras).
 - **Ingen skillnad mellan typerna.**
   Testplattformen gör ingen skillnad mellan QEAA, PuB-EAA och EAA.
@@ -143,18 +143,18 @@ certifikat.
 
 Digg tillhandahåller publikt certifikatmaterial för alla utfärdare i testplattformen.
 CA:n som utfärdat signeringscertifikatet finns i
-[testplattformens tillitslista (LoTE)](https://wallet.sandbox.digg.se/trust-source/signed/trusted-entities.json),
+[testplattformens tillitslista (LoTE)](https://trust-source.interop.pub.testplattformen.wallet.digg.se/trust-source/signed/trusted-entities.json),
 under tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`.
 
 - **Hämta och konfigurera .p12-filen:** Ladda ned
-  [filen med signeringsnyckeln](https://wallet.sandbox.digg.se/trust-source/utvecklarportalen/issuer/issuer-signing-certificate.p12).
+  [filen med signeringsnyckeln](https://trust-source.interop.pub.testplattformen.wallet.digg.se/trust-source/utvecklarportalen/issuer/issuer-signing-certificate.p12).
   Lösenordet är `abcd1234`, för både filen och de privata nycklarna.
   Signera intygen och utfärdarens metadata med signeringsnyckeln `pid_issuer`.
   Filen innehåller även krypteringsnycklarna `request-encryption` och `nonce-encryption`,
   som du inte behöver för att ansluta.
 
 - **Hämta och konfigurera registreringscertifikatet:** Ladda ned
-  [registreringscertifikatet som signerad JWT](https://wallet.sandbox.digg.se/trust-source/utvecklarportalen/issuer/registration_certificate.jwt).
+  [registreringscertifikatet som signerad JWT](https://trust-source.interop.pub.testplattformen.wallet.digg.se/trust-source/utvecklarportalen/issuer/registration_certificate.jwt).
   Lägg det i utfärdarens metadata, i `issuer_info`, med format `registration_cert`.
 
 Certifikatmaterialet delas av alla som testar.

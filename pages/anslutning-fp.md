@@ -35,7 +35,7 @@ Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md
   - Vid lokal utveckling och testning mot en fysisk mobiltelefon kan ni använda en HTTPS-tunnel,
     till exempel Cloudflare Tunnel.
 - **Tillit till LoTE:** FP:n behöver lita på testplattformens tillitslista
-  ([List of Trusted Entities](https://wallet.sandbox.digg.se/trust-source/signed/trusted-entities.json),
+  ([List of Trusted Entities](https://trust-source.interop.pub.testplattformen.wallet.digg.se/trust-source/signed/trusted-entities.json),
   se även [Tillitsramverk & Tillitslistor](standarder-och-profiler.md#tillitsramverk--tillitslistor-lote)).
 
   - Tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`, för att kontrollera PID.
@@ -51,10 +51,10 @@ Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md
 
 Digg tillhandahåller publikt certifikatmaterial för anslutning till testplattformen.
 De CA:er som utfärdar materialet är betrodda via
-[testplattformens LoTE](https://wallet.sandbox.digg.se/trust-source/signed/trusted-entities.json).
+[testplattformens LoTE](https://trust-source.interop.pub.testplattformen.wallet.digg.se/trust-source/signed/trusted-entities.json).
 
 1. **Hämta och konfigurera åtkomstcertifikatet:** Ladda ned
-   [.p12-filen](https://wallet.sandbox.digg.se/trust-source/utvecklarportalen/verifier/verifier-access-certificate.p12).
+   [.p12-filen](https://trust-source.interop.pub.testplattformen.wallet.digg.se/trust-source/utvecklarportalen/verifier/verifier-access-certificate.p12).
    Den innehåller åtkomstcertifikat, privat nyckel och certifikatkedja.
    Lösenordet är `abcd1234`, för både filen och den privata nyckeln.
    Nyckelaliaset är `verifier_access_certificate`.
@@ -76,7 +76,7 @@ De CA:er som utfärdar materialet är betrodda via
    Värdet behöver bara beräknas om när åtkomstcertifikatet byts ut.
 
 2. **Hämta och konfigurera registreringscertifikatet:** Ladda ned
-   [registreringscertifikatet som signerad JWT](https://wallet.sandbox.digg.se/trust-source/utvecklarportalen/verifier/registration_certificate.jwt).
+   [registreringscertifikatet som signerad JWT](https://trust-source.interop.pub.testplattformen.wallet.digg.se/trust-source/utvecklarportalen/verifier/registration-certificate.jwt).
    Lägg JWT-strängen oförändrad i `data` i ett objekt i förfrågans
    `verifier_info`-array, med `format` satt till `registration_cert`.
    Se [Verifier Info i OpenID4VP](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#section-5.11).
