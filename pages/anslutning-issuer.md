@@ -164,12 +164,16 @@ Utfärdarens auktoriseringsserver behöver fungera med plånboksappen:
 - **Klient-ID:** `wallet-dev`.
 - **Återgångsadress (redirect URI):** `wallet-app://authorize`.
 - **Scope:** Anger intygskonfigurationen ett scope begär appen det.
-- **Klientautentisering:** Anger auktoriseringsserverns metadata stöd för plånboksattestering,
-  `attest_jwt_client_auth` med signeringsalgoritmen `ES256`, använder appen det.
+- **Klientautentisering:** Om auktoriseringsserverns metadata anger stöd för `attest_jwt_client_auth` med
+  signeringsalgoritmen `ES256`, skickar appen en WIA (Wallet Instance Attestation).
   Annars använder appen ingen klientautentisering.
-- **Tillit till plånboksattesteringen:** Kontrollerar auktoriseringsservern attesteringen,
-  behöver den lita på testplattformens tillitslista,
-  med tjänstetypen `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`.
+- **Nyckelattestering:** Om intygskonfigurationen kräver nyckelattestering skickar appen en KA (Key Attestation) i
+  proof-headern.
+- **Tillit till plånboksenhetsintyget:** WIA och KA ingår i plånboksenhetsintyget (Wallet Unit Attestation, WUA).
+  För att kontrollera dem behöver utfärdaren och auktoriseringsservern lita på testplattformens tillitslista,
+  under tjänstetypen `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`.
+  Se
+  [TS3: Wallet Unit Attestation](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts3-wallet-unit-attestation.md).
 - **DPoP:** Appen använder DPoP om det stöds.
 
 ### Steg 4: Definiera intyget

@@ -116,7 +116,7 @@ Appen omdirigeras tillbaka till `wallet-app://authorize`.
 ### 3.2 Klientautentisering {#klientautentisering}
 
 Appen använder ingen klientautentisering (`client_id` är `wallet-dev`),
-eller plånboksattestering om auktoriseringsservern stödjer det.
+eller en WIA (Wallet Instance Attestation) om auktoriseringsservern stödjer det.
 
 ### 3.3 DPoP {#dpop}
 
