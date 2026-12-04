@@ -228,7 +228,8 @@ Formatet för signerad metadata och för svaret på en credential request beskri
 
 ### Steg 5: Testa med plånboksappen
 
-1. **Skapa ett erbjudande om intyg** i din utfärdare, med `credential_configuration_id` för intyget.
+1. **Skapa ett erbjudande om intyg** i din utfärdare, med `credential_configuration_ids` för intyget.
+   Fältet är en lista, även när erbjudandet bara gäller ett intyg.
 2. **Öppna den i appen.**
    Antingen:
    - skanna QR-koden med **Skanna QR-kod** i appens plusmeny, eller
