@@ -72,14 +72,17 @@ En extern FP kan inte verifiera ett Learning Credential eller en egen intygstyp,
 eftersom registreringscertifikatet som Digg tillhandahåller bara täcker PID.
 Se [Varför kan inte alla intyg verifieras?](#varför-kan-inte-alla-intyg-verifieras).
 
-Du kan hämta ett Learning Credential från [Diggs testutfärdare](#prova-med-diggs-testutfärdare) eller från en egen
-utfärdare, se [Så ansluter du](#så-ansluter-du).
+Du hämtar intyget till appen från din egen utfärdare, se [Så ansluter du](#så-ansluter-du).
 Om du funderar på hur du testar PID, se [Prova plånboksappen](planboksappen/prova-planboksappen.md).
 
 ### Begränsningar
 
 - **Verifiering.**
   Diggs FP stödjer bara PID och Learning Credential, och ett intyg av en egen typ kan inte presenteras.
+  Ett Learning Credential från en egen utfärdare kan verifieras i
+  [Jobbcentralen i Diggs FP](https://wallet.sandbox.digg.se/demo-verifier/jobbcentralen) om det är signerat med
+  certifikatmaterialet för utfärdare och har VCT `urn:eu.europa.ec.eudi:learning:credential:1` samt attributen
+  `given_name`, `family_name`, `achievement_title` och `assessment_grade`.
   Se [Varför kan inte alla intyg verifieras?](#varför-kan-inte-alla-intyg-verifieras).
 - **Ingen skillnad mellan typerna.**
   Testplattformen gör ingen skillnad mellan QEAA, PuB-EAA och EAA.
@@ -209,7 +212,7 @@ Appen stödjer proof type `jwt`, och utfärdaren måste ange den i `proof_types_
 
 #### Intygets uppbyggnad
 
-Ett Learning Credential med följande innehåll tas emot av plånboksappen och verifieras av Diggs FP:
+Ett intyg med följande innehåll tas emot av plånboksappen:
 
 | Del | Innehåll |
 | :--- | :--- |
@@ -233,50 +236,6 @@ Formatet för signerad metadata och för svaret på en credential request beskri
 
 Skickas signerad metadata och registreringscertifikat med kontrollerar appen dem mot tillitslistan.
 Intyget ska nu synas i appen.
-
-### Steg 6: Verifiera intyget
-
-Du kan verifiera ett Learning Credential från en egen utfärdare, som signerar med certifikatmaterialet för utfärdare,
-med Diggs FP.
-Intyget behöver ha följande:
-
-- **VCT:** `urn:eu.europa.ec.eudi:learning:credential:1`.
-- **Attribut (claims):** `given_name`, `family_name`, `achievement_title` och `assessment_grade`.
-
-Följ sedan stegen under [Verifiera Learning Credential med Diggs FP](#verifiera-learning-credential-med-diggs-fp).
-
----
-
-## Prova med Diggs testutfärdare
-
-Diggs testutfärdare utfärdar ett **Learning Credential**, ett intyg om genomförd utbildning.
-Testutfärdaren bygger på EU:s referensimplementation,
-[eudi-srv-pid-issuer](https://github.com/eu-digital-identity-wallet/eudi-srv-pid-issuer).
-Du kan hämta intyget för att se hur ett attributsintyg ser ut, utan att sätta upp en egen utfärdare.
-Type metadata för Learning Credential publiceras av testutfärdaren:
-[type metadata för Learning Credential](https://wallet.sandbox.digg.se/pid-issuer/type-metadata/urn%3Aeu.europa.ec.eudi%3Alearning%3Acredential%3A1).
-
-### Hämta Learning Credential
-
-1. Öppna testutfärdarens webbsida [wallet.sandbox.digg.se/pid-issuer](https://wallet.sandbox.digg.se/pid-issuer/),
-   kryssa i `urn:eu.europa.ec.eudi:learning:credential:1:dc+sd-jwt-compact` och välj att generera ett erbjudande om
-   intyg.
-   Sidan visar en QR-kod och en länk som börjar med `openid-credential-offer://`.
-   Intyg av olika kategorier, till exempel PID och Learning Credential, kan inte väljas tillsammans.
-2. Öppna den i appen som i [Steg 5](#steg-5-testa-med-plånboksappen).
-3. Logga in som en av testanvändarna, ange PIN-koden och godkänn intyget.
-
-### Verifiera Learning Credential med Diggs FP
-
-1. Öppna [Jobbcentralen i Diggs FP](https://wallet.sandbox.digg.se/demo-verifier/jobbcentralen) i datorns webbläsare.
-2. Välj **Visa ditt intyg**.
-   Sidan visar en QR-kod.
-3. Skanna QR-koden med **Skanna QR-kod** i appens plusmeny.
-4. Välj **Dela** i appen och ange PIN-koden.
-5. Webbsidan visar namnet, utbildningen och betyget från intyget.
-
-Använder du plånboksappen och webbläsaren på samma enhet väljer du **Har du plånboken på den här enheten?** och sedan
-**Öppna wallet**.
 
 ---
 
