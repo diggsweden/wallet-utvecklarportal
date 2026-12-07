@@ -112,11 +112,20 @@ Saknas de, görs ingen kontroll.
 
 Stöds.
 Appen omdirigeras tillbaka till `wallet-app://authorize`.
+Appen använder PKCE med `S256`.
+Om intygskonfigurationen anger ett scope begär appen det.
 
 ### 3.2 Klientautentisering {#klientautentisering}
 
-Appen använder ingen klientautentisering (`client_id` är `wallet-dev`),
-eller en WIA (Wallet Instance Attestation) om auktoriseringsservern stödjer det.
+Klient-ID är `wallet-dev`.
+Om auktoriseringsserverns metadata anger stöd för `attest_jwt_client_auth` med signeringsalgoritmen `ES256`,
+skickar appen en WIA (Wallet Instance Attestation).
+Annars använder appen ingen klientautentisering.
+
+WIA ingår i plånboksenhetsintyget
+([Wallet Unit Attestation, WUA](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts3-wallet-unit-attestation.md)).
+För att kontrollera den behöver auktoriseringsservern lita på testplattformens tillitslista,
+under tjänstetypen `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`.
 
 ### 3.3 DPoP {#dpop}
 
@@ -146,7 +155,9 @@ Appen begär intyget med `credential_configuration_id`.
 
 ### 5.2 Key attestation {#key-attestation}
 
-Appen skickar key attestation i proof-headern om utfärdaren kräver det.
+Om intygskonfigurationen kräver nyckelattestering skickar appen en KA (Key Attestation) i proof-headern.
+KA ingår i plånboksenhetsintyget.
+För att kontrollera den behöver utfärdaren lita på samma tjänstetyp i tillitslistan som för [WIA](#klientautentisering).
 
 ### 5.3 Krypterad request {#krypterad-request}
 
@@ -190,6 +201,10 @@ Appen visar följande från utfärdarens metadata:
 ## 8. High Assurance Interoperability Profile (HAIP) {#haip}
 
 Appen stöder ännu ej OpenID4VCI-utfärdande enligt HAIP.
+
+Enligt EU:s arkitekturramverk (ARF) ska utfärdare stödja OpenID4VCI så som det profileras i
+[HAIP](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html), avsnitt 4 och 6.
+HAIP ställer högre krav än appen, till exempel att auktoriseringsservern kräver klientautentisering och stöder DPoP.
 
 ---
 

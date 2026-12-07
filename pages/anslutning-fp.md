@@ -129,7 +129,7 @@ För tekniska frågor och hjälp med anslutningsprocessen och testplattformen, k
 För en djupare förståelse av plånbokssystemet:
 
 - **Huvudprojekt:** [diggsweden/wallet-ecosystem](https://github.com/diggsweden/wallet-ecosystem),
-  med Compose-filer för att starta plånboksmiljöns tjänster lokalt,
-  bland annat Diggs förlitande part i testplattformen och EU:s referensverifierare.
+  med Compose-filer för att starta plånboksmiljöns tjänster lokalt.
+  Där finns bland annat Diggs förlitande part i testplattformen (`demo-verifier`) och EU:s referensverifierare.
 - **Tekniska standarder:** [Standarder & Profiler](standarder-och-profiler.md) (OpenID4VP, OpenID4VCI, SD-JWT VC).
 - **EUDIW-dokumentation:** [eudi-doc-architecture-and-reference-framework](https://eudi.dev/latest/)

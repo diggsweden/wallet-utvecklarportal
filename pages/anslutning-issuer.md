@@ -17,7 +17,7 @@ Guiden avser **Diggs plånboksapp** och **testplattformen** för test och utveck
 Guiden beskriver [typerna av utfärdande](#typer-av-utfärdande),
 [stöd för utfärdande i testplattformen](#stöd-för-utfärdande-i-testplattformen) och [hur du ansluter](#så-ansluter-du).
 Vill du verifiera intyg som förlitande part (FP), se [Anslut som förlitande part](anslutning-fp.md).
-I testplattformen finns också Diggs förlitande part (Diggs FP).
+I testplattformen finns också Diggs förlitande part (`demo-verifier`), nedan kallad Diggs FP.
 Det är en testtjänst som du kan använda för att verifiera intyg.
 
 ---
@@ -25,7 +25,7 @@ Det är en testtjänst som du kan använda för att verifiera intyg.
 ## Typer av utfärdande
 
 EU:s arkitekturramverk ([ARF](https://eudi.dev/3.0.0/main/03-roles-within-the-eudi-wallet-ecosystem/) v3.0.0,
-kapitel 3) skiljer på följande typer.
+kapitel 3) skiljer på följande typer av utfärdande.
 
 | Typ | Vem utfärdar | Var tilliten finns enligt ARF |
 | :--- | :--- | :--- |
@@ -43,13 +43,15 @@ Vill du läsa mer om PID,
 se [Ordlistan](ordlista.md) och
 [Prova plånboksappen](planboksappen/prova-planboksappen.md#3-första-uppstart-av-appen-och-hämtning-av-test-id-pid).
 
-Enligt ARF gäller följande för alla typerna.
-Det beskriver ekosystemet i produktion, och testplattformen följer det inte, se [Begränsningar](#begränsningar).
+Enligt ARF gäller följande för alla typerna:
 
 - Alla utfärdare av PID och attributsintyg, även icke-kvalificerade, registreras hos en registerförvaltare i sitt land.
   I registret finns intygstyper som utfärdaren vill utfärda.
 - De registrerade får ett **åtkomstcertifikat** av en åtkomst-CA och ett **registreringscertifikat** (en JWT).
   Åtkomst-CA:ernas och registreringscertifikatsleverantörernas ankare finns i en tillitslista (LoTE).
+
+Testplattformen har ännu inte en registerförvaltare.
+Se [Begränsningar](#begränsningar) för mer information.
 
 ---
 
@@ -139,7 +141,7 @@ certifikat.
 
 ### Steg 2: Hämta certifikatmaterialet
 
-Digg tillhandahåller publikt certifikatmaterial för utfärdare.
+Digg tillhandahåller publikt certifikatmaterial för alla utfärdare i testplattformen.
 CA:n som utfärdat signeringscertifikatet finns i
 [testplattformens tillitslista (LoTE)](https://wallet.sandbox.digg.se/trust-source/signed/trusted-entities.json),
 under tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`.
@@ -155,38 +157,20 @@ under tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`.
   [registreringscertifikatet som signerad JWT](https://wallet.sandbox.digg.se/trust-source/utvecklarportalen/issuer/registration_certificate.jwt).
   Lägg det i utfärdarens metadata, i `issuer_info`, med format `registration_cert`.
 
-Materialet delas av alla som testar.
-Digg kan byta ut det.
-När materialet eller tillitslistan uppdateras kan appen sluta ta emot intyg som är signerade med den gamla nyckeln,
+Certifikatmaterialet delas av alla som testar.
+Digg kan byta ut det genom att materialet eller tillitslistan uppdateras.
+Om det sker kan appen sluta ta emot intyg som är signerade med den gamla nyckeln,
 och en FP kan sluta betro redan utfärdade intyg.
 
 ### Steg 3: Konfigurera auktoriseringsservern
 
-Uppgifterna beskriver hur Diggs plånboksapp fungerar i dag mot utfärdarens auktoriseringsserver.
-De är inte krav från EU:s arkitekturramverk (ARF).
-Enligt ARF ska utfärdare stödja OpenID4VCI så som det profileras i
-[HAIP](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html), avsnitt 4 och 6.
-HAIP ställer högre krav än appen, till exempel att auktoriseringsservern kräver klientautentisering och stöder DPoP.
-Appen stöder ännu inte HAIP, se [OpenID4VCI-stöd](planboksappen/openid4vci.md#haip).
+Utfärdarens auktoriseringsserver behöver stödja authorization code med PKCE (`S256`) och ha följande klient registrerad:
 
-Utfärdarens auktoriseringsserver behöver fungera med plånboksappen:
-
-- **Flöde:** authorization code.
-- **PKCE:** Appen använder PKCE med `S256`.
 - **Klient-ID:** `wallet-dev`.
 - **Omdirigeringsadress (redirect URI):** `wallet-app://authorize`.
-- **Scope:** Om intygskonfigurationen anger ett scope begär appen det.
-- **Klientautentisering:** Om auktoriseringsserverns metadata anger stöd för `attest_jwt_client_auth` med
-  signeringsalgoritmen `ES256`, skickar appen en WIA (Wallet Instance Attestation).
-  Annars använder appen ingen klientautentisering.
-- **Nyckelattestering:** Om intygskonfigurationen kräver nyckelattestering skickar appen en KA (Key Attestation) i
-  proof-headern.
-- **Tillit till plånboksenhetsintyget:** WIA och KA ingår i plånboksenhetsintyget (Wallet Unit Attestation, WUA).
-  För att kontrollera dem behöver utfärdaren och auktoriseringsservern lita på testplattformens tillitslista,
-  under tjänstetypen `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`.
-  Se
-  [TS3: Wallet Unit Attestation](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts3-wallet-unit-attestation.md).
-- **DPoP:** Appen använder DPoP om det stöds.
+
+Övrigt stöd, bland annat scope, klientautentisering, nyckelattestering, DPoP och HAIP,
+beskrivs i [OpenID4VCI-stöd](planboksappen/openid4vci.md#authorization).
 
 ### Steg 4: Definiera intyget
 
