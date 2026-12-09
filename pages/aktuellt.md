@@ -53,14 +53,14 @@ Vi har inga kända driftstörningar.
       Det innebär att vi har uppdaterad information på utvecklarportalen och som ansluten aktör och testare av
       plånboksappen behöver ni göra följande:
     </p>
-    <ul>
+    <ol>
       <li>Ladda ner nya accesscertifikat och registreringscertifikat.</li>
       <li>
         Uppdatera e-tjänstens konfiguration så att den hämtar testplattformens tillitslista (List of Trusted Entities, LoTE)
         från den nya adressen.
       </li>
-      <li>Uppdatera plånboksappen</li>
-    </ul>
+      <li>Uppdatera plånboksappen.</li>
+    </ol>
     <p>
       Under arbetet kan det uppstå tillfälliga störningar. Om något inte fungerar när ni testar med plånboksappen, försök igen
       en stund senare.
