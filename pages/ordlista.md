@@ -35,12 +35,22 @@ Certifikatmaterial
   ett åtkomstcertifikat och ett registreringscertifikat.
   För förlitande parter levereras åtkomstcertifikatet i en `.p12`-fil,
   tillsammans med dess privata nyckel och certifikatkedja.
+  För utfärdare är certifikatet i `.p12`-filen ett signeringscertifikat,
+  som även används för att signera utfärdarens metadata.
 
 Digital plånbok (EUDI Wallet)
 : Den mobila applikationen där en användare förvarar,
   hanterar och väljer att dela sina digitala intyg (t.ex. PID) med olika förlitande parter.
 : **Källa:**
   [EUDI ARF, avsnitt 4.3.2 – Components of a Wallet Unit](https://eudi.dev/3.0.0/main/04-high-level-architecture/#432-components-of-a-wallet-unit)
+
+Erbjudande om intyg (Credential Offer)
+: Det som en utfärdare skickar till plånboken för att erbjuda ett intyg.
+  Det anger utfärdaren och vilka intyg som erbjuds, och kan innehålla uppgifter som behövs för att hämta dem.
+  Det levereras som en länk eller QR-kod som plånboksappen öppnar, med schemat `openid-credential-offer://`.
+  I tekniska sammanhang används den engelska termen *credential offer*, som i specifikationen OpenID4VCI.
+: **Källa:**
+  [OpenID4VCI, avsnitt 4.1 – Credential Offer](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#name-credential-offer)
 
 EUDI Wallet Reference Framework (ARF)
 : *European Digital Identity Architecture and Reference Framework*.
@@ -50,7 +60,10 @@ EUDI Wallet Reference Framework (ARF)
   [EUDI Architecture and Reference Framework (ARF)](https://eudi.dev/latest/architecture-and-reference-framework-main/)
   och dess [GitHub-arkiv](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework)
 
-Förlitande part (Relying Party)
+FP
+: Förkortning av förlitande part, se Förlitande part.
+
+Förlitande part (FP, Relying Party)
 : I ARF och i portalen en tjänsteleverantör som begär och tar emot attribut från plånboken.
   Den organisation eller e-tjänst som tar emot och verifierar digitala intyg från användarens digitala plånbok för att
   till exempel identifiera en person eller kontrollera ett attribut.
@@ -62,6 +75,13 @@ Förlitande part (Relying Party)
   I portalen är verifierare programvaran hos den förlitande parten, se Verifier Backend.
 : **Källa:**
   [EUDI ARF, avsnitt 3.11.1 – Relying Parties](https://eudi.dev/3.0.0/main/03-roles-within-the-eudi-wallet-ecosystem/#3111-relying-parties)
+
+KA (Key Attestation)
+: Ett intyg om plånbokens nycklar som visar att de skyddas i enhetens säkra hårdvara (WSCD).
+  Det signeras av plånbokstillhandahållaren och skickas i credential request som `key_attestation`.
+  Ingår i plånboksenhetsintyget (WUA).
+: **Källa:**
+  [TS3: Wallet Unit Attestation](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts3-wallet-unit-attestation.md)
 
 Onboarding
 : Den övergripande administrativa och förberedande processen för en organisation som vill ansluta sina tjänster till det
@@ -82,6 +102,21 @@ PID-utfärdare (PID Issuer)
   e-legitimationen Sverige-id), men i testplattformen tillhandahålls denna tjänst i dagsläget av Digg.
 : **Källa:**
   [EUDI ARF, avsnitt 3.4 – Person Identification Data (PID) Providers](https://eudi.dev/3.0.0/main/03-roles-within-the-eudi-wallet-ecosystem/#34-person-identification-data-pid-providers)
+
+Plånboksenhetsintyg (Wallet Unit Attestation, WUA)
+: Ett dataobjekt som beskriver plånboksenhetens komponenter eller möjliggör autentisering och validering av dessa
+  komponenter.
+  Så definieras det i genomförandeförordningen.
+  Enligt TS3 består det av en WIA och en KA, som båda signeras av plånbokstillhandahållaren.
+: **Källa:**
+  [TS3: Wallet Unit Attestation](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts3-wallet-unit-attestation.md)
+
+Plånbokstillhandahållare (Wallet Provider)
+: En fysisk eller juridisk person som tillhandahåller plånbokslösningar.
+  I portalen avses den som tillhandahåller plånboksinfrastrukturen,
+  tillhörande protokoll och administrationsgränssnitt för att plånboksappen ska kunna kommunicera i ekosystemet.
+: **Källa:**
+  [EUDI ARF, avsnitt 3.3 – Wallet Providers](https://eudi.dev/3.0.0/main/03-roles-within-the-eudi-wallet-ecosystem/#33-wallet-providers)
 
 Registreringscertifikat
 : Officiellt förlitandepartregistreringscertifikat (*wallet-relying party registration certificate*):
@@ -108,7 +143,7 @@ Testplattform för digital identitetsplånbok
 
 Tillitslista / List of Trusted Entities (LoTE)
 : En kryptografiskt signerad förteckning (lista) över godkända och betrodda aktörer i plånbokssystemet enligt standarden
-  **ETSI TS 119 602**, till exempel utfärdare av intyg (PID/QEAA) och plånboksleverantörer.
+  **ETSI TS 119 602**, till exempel utfärdare av intyg (PID/QEAA) och plånbokstillhandahållare.
   Genom att läsa av tillitslistan (som publiceras som en signerad JWS) kan tillitsvaliderare automatiskt och dynamiskt
   verifiera att en part är behörig och att dess certifikat är giltiga inom tillitsramverket,
   utan manuellt certifikatsutbyte.
@@ -135,12 +170,6 @@ Verifier Backend (Verifierare)
 : **Källa:**
   [EUDI ARF, avsnitt 3.11.3 – Relying Party Instances](https://eudi.dev/3.0.0/main/03-roles-within-the-eudi-wallet-ecosystem/#3113-relying-party-instances)
 
-Wallet Provider
-: Den leverantör som tillhandahåller själva plånboksinfrastrukturen,
-  tillhörande protokoll och administrationsgränssnitt för att plånboksappen ska kunna kommunicera i ekosystemet.
-: **Källa:**
-  [EUDI ARF, avsnitt 3.3 – Wallet Providers](https://eudi.dev/3.0.0/main/03-roles-within-the-eudi-wallet-ecosystem/#33-wallet-providers)
-
 Wallet Secure Cryptographic Device (WSCD)
 : Den säkra hårdvarubaserade eller mjukvarubaserade kryptografiska modul i användarens enhet (t.ex. Secure Element) som
   skyddar plånbokens nycklar mot obehörig åtkomst och kopiering.
@@ -149,11 +178,13 @@ Wallet Secure Cryptographic Device (WSCD)
   och
   [avsnitt 4.5 – WSCD Architecture Types](https://eudi.dev/3.0.0/main/04-high-level-architecture/#45-wscd-architecture-types)
 
-Wallet Unit Attestation (WUA)
-: Ett kryptografiskt intyg utfärdat på enhetsnivå som bekräftar att en specifik plånboksapplikation körs i en godkänd
-  och säker miljö som uppfyller kraven i tillitsramverket och ARF.
+WIA (Wallet Instance Attestation)
+: Ett intyg på applikationsnivå som plånbokstillhandahållaren utfärdar för att visa att plånboksinstansen (appen) är
+  äkta.
+  Det skickas som klientattestering när appen begär en token från auktoriseringsservern.
+  Ingår i plånboksenhetsintyget (WUA).
 : **Källa:**
-  [EUDI Standards and Technical Specifications, TS-3: Wallet Unit Attestation](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/5924eb77ab4495d4dc0a874e54ac3e5de1fbd5b1/docs/technical-specifications/ts3-wallet-unit-attestation.md)
+  [TS3: Wallet Unit Attestation](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts3-wallet-unit-attestation.md)
 
 Åtkomstcertifikat
 : Officiellt förlitandepartcertifikat (*wallet-relying party access certificate*):
