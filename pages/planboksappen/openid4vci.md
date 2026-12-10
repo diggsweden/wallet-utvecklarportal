@@ -86,7 +86,7 @@ Appen tar emot ett erbjudande om intyg (credential offer) via länkar med följa
 | Osignerad metadata (`application/json`)    | ✅ Godtas utan kontroll                      |
 
 Appen föredrar signerad metadata.
-Utfärdarens certifikatkedja i `x5c`-headern ska sluta i ett tillitsankare.
+Utfärdarens certifikatkedja i `x5c`-headern ska sluta i ett [tillitsankare](../ordlista.md).
 Ankarna hämtas från de tillitslistor som Diggs gateway pekar ut.
 Appen kontrollerar kedjan mot alla ankare, oavsett tjänstetyp.
 Appen kontrollerar inte nyckelanvändning eller återkallning av certifikaten.

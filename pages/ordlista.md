@@ -141,6 +141,13 @@ Testplattform för digital identitetsplånbok
   interoperabilitet för sina tjänster i en säker och isolerad miljö.
   Även kallad "testplattformen".
 
+Tillitsankare (Trust Anchor)
+: En publik nyckel, ofta i form av ett certifikat,
+  som man litar på som utgångspunkt när signaturer och certifikatkedjor kontrolleras.
+  Publiceras vanligtvis i en tillitslista.
+: **Källa:**
+  [EUDI ARF, bilaga 1 – Definitions](https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/#a4-additional-definitions-used-in-the-arf)
+
 Tillitslista / List of Trusted Entities (LoTE)
 : En kryptografiskt signerad förteckning (lista) över godkända och betrodda aktörer i plånbokssystemet enligt standarden
   **ETSI TS 119 602**, till exempel utfärdare av intyg (PID/QEAA) och plånbokstillhandahållare.
