@@ -5,12 +5,6 @@
 # Quality checks and automation for Wallet Utvecklarportal
 # Run 'just' to see available commands
 
-devtools_repo := env("DEVBASE_CHECK_REPO", "https://github.com/diggsweden/devbase-check")
-devtools_dir := env("XDG_DATA_HOME", env("HOME") + "/.local/share") + "/devbase-check"
-lint := devtools_dir + "/linters"
-colors := devtools_dir + "/utils/colors.sh"
-mise_tool := devtools_dir + "/utils/mise-tool.sh"
-
 # Color variables
 CYAN_BOLD := "\\033[1;36m"
 GREEN := "\\033[1;32m"
@@ -23,8 +17,8 @@ NC := "\\033[0m"
 
 # Display available recipes
 default:
-    @printf "{{CYAN_BOLD}} Wallet Utvecklarportal{{NC}}\n\n"
-    @printf "Quick start: {{GREEN}}just install{{NC}} | {{BLUE}}just verify{{NC}}\n\n"
+    @printf "{{ CYAN_BOLD }} Wallet Utvecklarportal{{ NC }}\n\n"
+    @printf "Quick start: {{ GREEN }}just install{{ NC }} | {{ BLUE }}just verify{{ NC }}\n\n"
     @just --list --unsorted
 
 # ==================================================================================== #
@@ -33,39 +27,21 @@ default:
 
 # ▪ Install devtools and tools
 [group('setup')]
-install: setup-devtools tools-install npm-install bundle-install
+install: tools-install npm-install bundle-install
 
-# ▪ Setup devtools (clone or update)
+# ▪ Install the pinned development tools
 [group('setup')]
 setup-devtools:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if [[ -d "{{devtools_dir}}" ]]; then
-        # setup.sh handles update checks with 1-hour cache
-        if [[ -f "{{devtools_dir}}/scripts/setup.sh" ]]; then
-            "{{devtools_dir}}/scripts/setup.sh" "{{devtools_repo}}" "{{devtools_dir}}"
-        fi
-    else
-        printf "Cloning devbase-check to %s...\n" "{{devtools_dir}}"
-        mkdir -p "$(dirname "{{devtools_dir}}")"
-        git clone --depth 1 "{{devtools_repo}}" "{{devtools_dir}}"
-        git -C "{{devtools_dir}}" fetch --tags --depth 1 --quiet
-        latest=$(git -C "{{devtools_dir}}" describe --tags --abbrev=0 origin/main 2>/dev/null || echo "")
-        if [[ -n "$latest" ]]; then
-            git -C "{{devtools_dir}}" fetch --depth 1 origin tag "$latest" --quiet
-            git -C "{{devtools_dir}}" checkout "$latest" --quiet
-        fi
-        printf "Installed devbase-check %s\n" "${latest:-main}"
-    fi
+    @mise install
 
 # Check required tools are installed
 [group('setup')]
-check-tools: _ensure-devtools
-    @{{devtools_dir}}/scripts/check-tools.sh --check-devtools mise git just rumdl yamlfmt actionlint gitleaks gommitlint shellcheck shfmt reuse
+check-tools:
+    @mise exec -- nanolinter check-tools --required-for-plan
 
 # Install tools via mise
 [group('setup')]
-tools-install: _ensure-devtools
+tools-install:
     @mise install
 
 # Install npm dependencies (for mermaid-cli)
@@ -100,7 +76,7 @@ diagrams:
 # Build site and verify all internal and external links
 [group('verify')]
 check-links: build
-    mise exec -- lychee --config lychee.toml --root-dir {{justfile_directory()}}/_site _site
+    mise exec -- lychee --config lychee.toml --root-dir {{ justfile_directory() }}/_site _site
 
 # Build site and audit accessibility with Lighthouse CI
 [group('verify')]
@@ -115,8 +91,7 @@ alias a11y := check-a11y
 
 # ▪ Run all checks (linters + link checks + accessibility)
 [group('verify')]
-verify: _ensure-devtools check-tools lint-all
-
+verify: check-tools lint-all
 
 # ==================================================================================== #
 # LINT - Code quality checks
@@ -128,53 +103,55 @@ lint-all: lint-fast check-links check-a11y
 
 # Run fast linters only (excludes checks for links and accessibility)
 [group('lint')]
-lint-fast: _ensure-devtools lint-spelling lint-sembr
-    @{{devtools_dir}}/scripts/verify.sh
+lint-fast:
+    @mise exec -- nanolinter verify
+    @just lint-sembr
+    @just lint-spelling
 
 # Validate version control
 [group('lint')]
 lint-version-control:
-    @{{lint}}/version-control.sh
+    @mise exec -- nanolinter lint version-control
 
 # Validate commit messages
 [group('lint')]
 lint-commits:
-    @{{lint}}/commits.sh
+    @mise exec -- nanolinter lint commits
 
 # Scan for secrets
 [group('lint')]
 lint-secrets:
-    @{{lint}}/secrets.sh
+    @mise exec -- nanolinter lint secrets
 
 # Lint YAML files
 [group('lint')]
 lint-yaml:
-    @{{lint}}/yaml.sh check
+    @mise exec -- nanolinter lint yaml
 
 # Lint markdown files
 [group('lint')]
 lint-markdown:
-    @{{lint}}/markdown.sh check
+    @mise exec -- nanolinter lint markdown
 
 # Lint shell scripts
 [group('lint')]
 lint-shell:
-    @{{lint}}/shell.sh
+    @mise exec -- nanolinter lint shell
 
 # Check shell formatting
 [group('lint')]
 lint-shell-fmt:
-    @{{lint}}/shell-fmt.sh check
+    @mise exec -- nanolinter lint shell-format
 
 # Lint GitHub Actions
 [group('lint')]
 lint-actions:
-    @{{lint}}/github-actions.sh
+    @mise exec -- nanolinter lint actions
 
 # Check license compliance
 [group('lint')]
 lint-license:
-    @{{lint}}/license.sh
+    @mise exec -- nanolinter lint license
 
 # Lint container files (Containerfile)
 [group('lint')]
@@ -183,32 +160,34 @@ lint-container:
 # Lint XML files
 [group('lint')]
 lint-xml:
-    @{{lint}}/xml.sh
+    @mise exec -- nanolinter lint xml
 
 # Check spelling
 [group('lint')]
 lint-spelling:
     #!/usr/bin/env bash
-    source "{{colors}}"
-    source "{{mise_tool}}"
-    print_header "SPELLING"
+    set -euo pipefail
+    printf '%s\n' "SPELLING"
     echo
+    if [[ ! -d node_modules ]]; then
+      printf '%s\n' "Error: node_modules not found. Run 'just npm-install' first." >&2
+      exit 1
+    fi
     if find . -type f -iname '*.md' -print0 |
                grep -zve 'node_modules' |
-               xargs -0 npx cspell 2> /dev/null; then
-      print_success "No spelling errors detected"
-      emit_status "pass" "ok"
+               xargs -0 mise exec -- npx --no-install cspell; then
+      printf '%s\n' "No spelling errors detected"
+
       exit 0
     else
       echo
-      print_error "At least one spelling error was detected!
+      printf '%s\n' "At least one spelling error was detected!
 
       Please check each reported error and either:
 
         1. correct the spelling, or
         2. add a new entry to the list of allowed words."
 
-      emit_status "fail" "failed"
       exit 1
     fi
 
@@ -217,22 +196,19 @@ lint-spelling:
 lint-sembr:
     #!/usr/bin/env bash
     set -euo pipefail
-    source "{{colors}}"
-    source "{{mise_tool}}"
-    print_header "SEMANTIC LINE BREAKS (SNAPPER)"
+    printf '%s\n' "SEMANTIC LINE BREAKS (SNAPPER)"
     if find . -type f -iname '*.md' -print0 |
         grep -zve 'node_modules' |
         xargs -0 snapper-fmt --check 2> /dev/null; then
 
-      print_success "No missing line breaks detected"
-      emit_status "pass" "ok"
+      printf '%s\n' "No missing line breaks detected"
+
       exit 0
     else
-      print_error "At least one formatting issue was detected!
+      printf '%s\n' "At least one formatting issue was detected!
 
       Please run \`just lint-sembr-fix\` to automatically fix the problems."
 
-      emit_status "fail" "failed"
       exit 1
     fi
 
@@ -242,46 +218,40 @@ lint-sembr:
 
 # ▪ Fix all auto-fixable issues
 [group('lint-fix')]
-lint-fix: _ensure-devtools lint-yaml-fix lint-markdown-fix lint-shell-fmt-fix lint-sembr-fix
+lint-fix: lint-yaml-fix lint-markdown-fix lint-shell-fmt-fix lint-sembr-fix
     #!/usr/bin/env bash
-    source "{{colors}}"
-    just_success "All auto-fixes completed"
+    set -euo pipefail
+    printf '%s\n' "All auto-fixes completed"
 
 # Fix YAML formatting
 [group('lint-fix')]
 lint-yaml-fix:
-    @{{lint}}/yaml.sh fix
+    @mise exec -- nanolinter lint yaml --fix
 
 # Fix markdown formatting
 [group('lint-fix')]
 lint-markdown-fix:
-    @{{lint}}/markdown.sh fix
+    @mise exec -- nanolinter lint markdown --fix
 
 # Fix shell formatting
 [group('lint-fix')]
 lint-shell-fmt-fix:
-    @{{lint}}/shell-fmt.sh fix
+    @mise exec -- nanolinter lint shell-format --fix
 
 # Fix semantic line breaks
 [group('lint-fix')]
 lint-sembr-fix:
     #!/usr/bin/env bash
     set -euo pipefail
-    source "{{colors}}"
-    source "{{mise_tool}}"
-    print_header "SEMANTIC LINE BREAKS (SNAPPER)"
+    printf '%s\n' "SEMANTIC LINE BREAKS (SNAPPER)"
     if find . -type f -iname '*.md' -print0 |
         grep -zve 'node_modules' |
         xargs -0 snapper-fmt --in-place; then
-      print_success "Text formatted"
+      printf '%s\n' "Text formatted"
     else
-      print_error "Something went wrong"
+      printf '%s\n' "Something went wrong"
     fi
 
 # ==================================================================================== #
 # INTERNAL
 # ==================================================================================== #
-
-[private]
-_ensure-devtools:
-    @just setup-devtools
