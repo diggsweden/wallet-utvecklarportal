@@ -1,0 +1,58 @@
+# SPDX-FileCopyrightText: 2026 Digg - Agency for Digital Government
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# The lint plan of the pull request gate: Forge CI runs `nanolinter verify`
+# against it. The checks are the linters `just lint-all` runs, with the SAST
+# and dependency scans the pull request gate ran before.
+# `nanolinter explain --all` lists more checks.
+#
+# The spelling, semantic line break, link and accessibility checks of
+# `just lint-all` have no check here; the site-checks job of the pull
+# request workflow runs them.
+
+[detect]
+auto = true
+
+[verify]
+checks = [
+  "version-control",
+  "commits",
+  "secrets",
+  "sast",
+  "osv",
+  "yaml",
+  "markdown",
+  "shell",
+  "shell-format",
+  "actions",
+  "license",
+  "xml",
+  "container",
+]
+
+# SAST and OSV dependency advisory findings are reported and do not fail the
+# pull request: both run under [verify] and are not listed here.
+[policy]
+block = [
+  "version-control",
+  "commits",
+  "secrets",
+  "yaml",
+  "markdown",
+  "shell",
+  "shell-format",
+  "actions",
+  "license",
+  "xml",
+  "container",
+]
+
+# Markdown as `just lint-markdown` runs it: without the line length rule,
+# which the semantic line break check owns.
+#
+# MD025 (one top-level heading) is left out as well. The gate's rumdl counts
+# the `title` of a page's front matter as a heading, and every page of this
+# Jekyll site has both a front matter title and a heading of its own.
+[linters.markdown.settings]
+"rumdl.disable_rules" = ["MD013", "MD025"]
