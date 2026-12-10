@@ -48,7 +48,7 @@ Enligt ARF gäller följande för alla typerna:
 - Alla utfärdare av PID och attributsintyg, även icke-kvalificerade, registreras hos en registerförvaltare i sitt land.
   I registret finns intygstyper som utfärdaren vill utfärda.
 - De registrerade får ett **åtkomstcertifikat** av en åtkomst-CA och ett **registreringscertifikat** (en JWT).
-  Åtkomst-CA:ernas och registreringscertifikatsleverantörernas ankare finns i en tillitslista (LoTE).
+  Åtkomst-CA:ernas och registreringscertifikatsleverantörernas tillitsankare finns i en tillitslista (LoTE).
 
 Testplattformen har ännu inte en registerförvaltare.
 Se [Begränsningar](#begränsningar) för mer information.
