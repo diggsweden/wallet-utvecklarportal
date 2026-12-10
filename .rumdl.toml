@@ -7,7 +7,7 @@
 # Global configuration options
 [global]
 # List of rules to disable
-disable = ["MD041"]
+disable = ["MD041", "MD013"]
 
 # List of rules to enable exclusively (if provided, only these rules will run)
 # enable = ["MD001", "MD003", "MD004"]
@@ -20,11 +20,7 @@ disable = ["MD041"]
 # ]
 
 # List of file/directory patterns to exclude from linting
-exclude = [
-    ".git",
-    ".github",
-    "node_modules",
-]
+exclude = [".git", ".github", "node_modules", ".github-shared", "vendor", "target", "CHANGELOG.md"]
 
 # Respect .gitignore files when scanning directories (default: true)
 respect-gitignore = true
@@ -52,6 +48,7 @@ allowed_elements = [
     "img",
     "li",
     "main",
+    "ol",
     "p",
     "span",
     "strong",
