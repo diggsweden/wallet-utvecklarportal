@@ -25,15 +25,19 @@ Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md
 
 - **OpenID4VP-stöd:** Er tjänst följer OpenID4VP (se vad vår app stödjer under
   [Stöd för OpenID4VP](planboksappen/openid4vp.md)).
+
 - **Åtkomstcertifikat och registreringscertifikat från Digg:** FP:n behöver ett åtkomstcertifikat för att signera
   förfrågningar och ett registreringscertifikat att skicka med i dem.
+
 - **Nätverksåtkomst:** Åtkomst till Testplattform för digital identitetsplånbok (publik på internet) från app och
   telefon.
+
 - **Betrodd HTTPS-domän:** Trafik mellan telefonen och er FP måste gå via en av android/ios betrodd HTTPS-domän.
   - Plånboksappen **kräver strikt HTTPS (`https://`)** för alla presentationsadresser (`request_uri` och `DirectPost`).
     Okrypterad `http://` avvisas av säkerhetsskäl av appen.
   - Vid lokal utveckling och testning mot en fysisk mobiltelefon kan ni använda en HTTPS-tunnel,
     till exempel Cloudflare Tunnel.
+
 - **Tillit till LoTE:** FP:n behöver lita på testplattformens tillitslista
   ([List of Trusted Entities](https://trust-source.interop.pub.testplattformen.wallet.digg.se/trust-source/signed/trusted-entities.json),
   se även [Tillitsramverk & Tillitslistor](standarder-och-profiler.md#tillitsramverk--tillitslistor-lote)).
