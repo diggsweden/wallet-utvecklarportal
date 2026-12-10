@@ -27,13 +27,13 @@ title: Wallet Utvecklarportal
 </div>
 
 Detta är navet för dig som vill förstå, integrera och testa lösningar mot det svenska plånbokssystemet (EUDI Wallet).
-Portalen riktar sig till utvecklare,
+Utvecklarportalen riktar sig till utvecklare,
 förlitande parter och utfärdare som vill ansluta sina tjänster eller prova på tekniken bakom den statliga
 identitetsplånboken.
 
 ## Mål & Vision
 
-Den här portalen finns för att göra det enklare att integrera tekniskt mot det svenska plånbokssystemet.
+Den här utvecklarportalen finns för att göra det enklare att integrera tekniskt mot det svenska plånbokssystemet.
 Här hittar du dokumentation om testplattformen för att du som utvecklare snabbt ska kunna komma igång och ansluta dina
 tjänster till infrastrukturen för digitala identiteter.
 

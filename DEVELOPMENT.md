@@ -6,7 +6,7 @@ SPDX-License-Identifier: CC0-1.0
 
 # Utveckling av Wallet Utvecklarportal
 
-Denna guide beskriver hur du sätter upp en lokal miljö för att utveckla och förhandsgranska portalen.
+Denna guide beskriver hur du sätter upp en lokal miljö för att utveckla och förhandsgranska utvecklarportalen.
 
 ## Förutsättningar
 

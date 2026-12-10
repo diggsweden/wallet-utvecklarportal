@@ -64,7 +64,7 @@ FP
 : Förkortning av förlitande part, se Förlitande part.
 
 Förlitande part (FP, Relying Party)
-: I ARF och i portalen en tjänsteleverantör som begär och tar emot attribut från plånboken.
+: I ARF och i utvecklarportalen en tjänsteleverantör som begär och tar emot attribut från plånboken.
   Den organisation eller e-tjänst som tar emot och verifierar digitala intyg från användarens digitala plånbok för att
   till exempel identifiera en person eller kontrollera ett attribut.
 : Enligt ARF omfattar begreppet "wallet-relying party" i förordningen om europeisk digital identitet juridiskt även
@@ -72,7 +72,7 @@ Förlitande part (FP, Relying Party)
   ARF använder det inte så, utan reserverar förlitande part för tjänsteleverantörer.
 : ARF använder *Verifier* bara för interaktioner mellan två plånböcker.
   I OpenID4VP kallas den som begär intyg *Verifier*.
-  I portalen är verifierare programvaran hos den förlitande parten, se Verifier Backend.
+  I utvecklarportalen är verifierare programvaran hos den förlitande parten, se Verifier Backend.
 : **Källa:**
   [EUDI ARF, avsnitt 3.11.1 – Relying Parties](https://eudi.dev/3.0.0/main/03-roles-within-the-eudi-wallet-ecosystem/#3111-relying-parties)
 
@@ -113,7 +113,7 @@ Plånboksenhetsintyg (Wallet Unit Attestation, WUA)
 
 Plånbokstillhandahållare (Wallet Provider)
 : En fysisk eller juridisk person som tillhandahåller plånbokslösningar.
-  I portalen avses den som tillhandahåller plånboksinfrastrukturen,
+  I utvecklarportalen avses den som tillhandahåller plånboksinfrastrukturen,
   tillhörande protokoll och administrationsgränssnitt för att plånboksappen ska kunna kommunicera i ekosystemet.
 : **Källa:**
   [EUDI ARF, avsnitt 3.3 – Wallet Providers](https://eudi.dev/3.0.0/main/03-roles-within-the-eudi-wallet-ecosystem/#33-wallet-providers)
@@ -160,7 +160,7 @@ Tillitsramverk
 Utfärdare av attributsintyg (Attestation Provider)
 : ARF:s samlingsbegrepp för leverantörer av attesteringar: kvalificerade (QEAA),
   offentliga organ (PuB-EAA) och icke-kvalificerade (EAA).
-  I portalen kallad utfärdare, som i OpenID4VCI.
+  I utvecklarportalen kallad utfärdare, som i OpenID4VCI.
 : **Källa:** [EUDI ARF, bilaga 1 – Definitions](https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/)
 
 Verifier Backend (Verifierare)
