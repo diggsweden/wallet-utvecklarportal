@@ -44,8 +44,22 @@ Vi har inga kända driftstörningar.
 
 ## Kommande händelser
 
+Vi har för närvarande inga kommande händelser att informera om.
+
+<!--
 <div class="card" role="note">
-  <header>2026-12-07 - 2026-12-11</header>
+  <header>Planerat underhåll · 3 oktober klockan 09:00-10:00</header>
+  <main>
+    <div class="title">Underhåll av verifieringstjänsten</div>
+    <p>Korta avbrott kan förekomma. Ingen åtgärd krävs för anslutna testare</p>
+  </main>
+</div>
+-->
+
+## Tidigare händelser
+
+<div class="card" role="note">
+  <header>Genomförd · 10 december</header>
   <main>
     <div class="title">Uppdatering av testplattformen</div>
     <p>
@@ -61,14 +75,8 @@ Vi har inga kända driftstörningar.
       </li>
       <li>Uppdatera plånboksappen.</li>
     </ol>
-    <p>
-      Under arbetet kan det uppstå tillfälliga störningar. Om något inte fungerar när ni testar med plånboksappen, försök igen
-      en stund senare.
-    </p>
   </main>
 </div>
-
-## Tidigare händelser
 
 <div class="card" role="note">
   <header>Genomförd · 19 november</header>
