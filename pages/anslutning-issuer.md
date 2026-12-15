@@ -124,6 +124,9 @@ certifikat.
 
 ### Steg 1: Kontrollera kraven
 
+- **Ansluten organisation:** För att få tillgång till testplattformen och plånboksapparna behöver er organisation ansöka
+  om anslutning via sidan
+  [Testplattform för digital identitetsplånbok](https://www.digg.se/digitala-tjanster/digital-identitetsplanbok/testplattform-for-digital-identitetsplanbok).
 - **OpenID4VCI-stöd:** Din tjänst följer OpenID4VCI med authorization code (se vad appen stödjer under
   [OpenID4VCI-stöd](planboksappen/openid4vci.md)).
 - **Intygsformat:** Intyget utfärdas som `dc+sd-jwt`, se [Steg 4](#steg-4-definiera-intyget).

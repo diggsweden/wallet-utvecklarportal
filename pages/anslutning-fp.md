@@ -23,6 +23,10 @@ Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md
 
 ## Krav
 
+- **Ansluten organisation:** För att få tillgång till testplattformen och plånboksapparna behöver er organisation ansöka
+  om anslutning via sidan
+  [Testplattform för digital identitetsplånbok](https://www.digg.se/digitala-tjanster/digital-identitetsplanbok/testplattform-for-digital-identitetsplanbok).
+
 - **OpenID4VP-stöd:** Er tjänst följer OpenID4VP (se vad vår app stödjer under
   [Stöd för OpenID4VP](planboksappen/openid4vp.md)).
 
