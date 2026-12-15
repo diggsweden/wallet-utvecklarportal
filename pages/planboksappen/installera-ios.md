@@ -55,4 +55,4 @@ Gå vidare till
 ## Återkoppling och Support
 
 * Vid frågor, feedback eller tekniska problem,
-  kontakta utvecklingsteamet på [digitalwallet@digg.se](mailto:digitalwallet@digg.se).
+  kontakta utvecklingsteamet på [testplattform@digg.se](mailto:testplattform@digg.se).
