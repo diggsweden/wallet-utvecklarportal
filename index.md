@@ -83,4 +83,4 @@ Det svenska plånbokssystemet består av fem centrala delar som samverkar för e
 
 ---
 
-*Har du frågor? Kontakta oss på [digitalwallet@digg.se](mailto:digitalwallet@digg.se).*
+*Har du frågor? Kontakta oss på [testplattform@digg.se](mailto:testplattform@digg.se).*
