@@ -41,8 +41,7 @@ tjänster till infrastrukturen för digitala identiteter.
 
 Organisationer och företag kan ansöka om anslutning via sidan
 [Testplattform för digital identitetsplånbok](https://www.digg.se/digitala-tjanster/digital-identitetsplanbok/testplattform-for-digital-identitetsplanbok).
-När er organisation har godkänt användarvillkoren och överenskommelsen är klar får ni tillgång till plånboksapparna och
-testplattformen.
+När er organisation har godkänt användarvillkoren får ni tillgång till plånboksapparna och testplattformen.
 
 ## Förutsättningar
 
