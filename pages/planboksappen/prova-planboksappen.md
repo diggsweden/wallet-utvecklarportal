@@ -16,9 +16,10 @@ Denna guide beskriver steg-för-steg hur du laddar ned,
 installerar och provar den statliga identitetsplånboksappen (hädanefter kallad appen) under utveckling i Testplattform
 för digital identitetsplånbok.
 
-> **Obs:** Testning av plånboksappen är endast tillgänglig för
-> organisationer som har bjudits in av Digg.
-> För att få åtkomst behöver du tillhöra en inbjuden organisation
+> **Obs:** Testning av plånboksappen är tillgänglig för organisationer som har anslutit sig till testplattformen.
+> Organisationer och företag kan ansöka om anslutning via sidan
+> [Testplattform för digital identitetsplånbok](https://www.digg.se/digitala-tjanster/digital-identitetsplanbok/testplattform-for-digital-identitetsplanbok).
+> För att få åtkomst till appen behöver du tillhöra en ansluten organisation
 > och bli registrerad som testare via organisationens kontaktperson.
 
 ## Innehåll

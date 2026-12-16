@@ -37,6 +37,13 @@ Den här utvecklarportalen finns för att göra det enklare att integrera teknis
 Här hittar du dokumentation om testplattformen för att du som utvecklare snabbt ska kunna komma igång och ansluta dina
 tjänster till infrastrukturen för digitala identiteter.
 
+## Anslutning till testplattformen
+
+Organisationer och företag kan ansöka om anslutning via sidan
+[Testplattform för digital identitetsplånbok](https://www.digg.se/digitala-tjanster/digital-identitetsplanbok/testplattform-for-digital-identitetsplanbok).
+När er organisation har godkänt användarvillkoren och överenskommelsen är klar får ni tillgång till plånboksapparna och
+testplattformen.
+
 ## Förutsättningar
 
 För att kunna följa instruktionerna på denna sida och integrera mot Testplattform för digital identitetsplånbok behöver
