@@ -56,7 +56,8 @@ du:
 Det svenska plånbokssystemet består av sex centrala delar som samverkar för ett säkert informationsutbyte:
 
 1. **Digital plånbok (EUDI Wallet)** – Den mobila appen där användaren lagrar och väljer att dela sina intyg.
-2. **PID-utfärdare** – Tjänsten som utfärdar och signerar det grundläggande identitetsintyget (PID) – i testplattformen tillhandahålls denna i dagsläget av Digg (i framtida produktion är det Polismyndigheten).
+2. **PID-utfärdare** – Tjänsten som utfärdar och signerar det grundläggande identitetsintyget (PID) – i testplattformen
+   tillhandahålls denna i dagsläget av Digg (i framtida produktion är det Polismyndigheten).
 
 <div class="card info" role="note">
   <span class="icon icon-info" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm10-50a6,6,0,0,1-6,6,14,14,0,0,1-14-14V128a2,2,0,0,0-2-2,6,6,0,0,1,0-12,14,14,0,0,1,14,14v40a2,2,0,0,0,2,2A6,6,0,0,1,138,168ZM116,84a12,12,0,1,1,12,12A12,12,0,0,1,116,84Z"/></svg></span>
