@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Digg - Agency for Digital Government
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# Medvetet accepterade sårbarheter. Varje post ska ha ett skäl och ett utgångsdatum,
+# så att skannern larmar igen när beslutet behöver tas om.
+
+# KaTeX 0.16.x: prototype pollution kan kringgå trust-inställningen (låg, CVSS 2,1).
+# Rättad i 0.18.2, men mermaid kräver katex ^0.16 och kan inte uppdateras utan en override.
+# Inte tillämpbar här:
+# - KaTeX är ett beroende till Mermaid och körs bara när diagram genereras (rake diagrams).
+# - Inga formler renderas. Diagrammet har fasta etiketter från _mermaid/*.mmd i detta repo.
+# - Resultatet är en PNG. Ingen KaTeX-kod publiceras på webbplatsen.
+# Ta bort posten när mermaid tillåter katex 0.18 och beroendet är uppdaterat.
+[[IgnoredVulns]]
+id = "GHSA-238p-pmpm-9mq7"
+ignoreUntil = 2027-03-18
+reason = "Dev-beroende via mermaid som bara renderar egna, fasta diagramtexter vid bygge. Ingen formelindata, ingen KaTeX-kod i den publicerade sajten."
