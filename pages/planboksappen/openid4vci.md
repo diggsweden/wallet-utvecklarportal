@@ -58,10 +58,10 @@ Observera att dokumentet inte är komplett och uppdateras löpande i takt med at
 
 | Parameter                                | Stöds                                                  |
 | ---------------------------------------- | ------------------------------------------------------ |
-| `credential_issuer`                      | ✅                                                     |
+| `credential_issuer`                      | <span class="status status-yes" role="img" aria-label="Ja"></span>                                                     |
 | `credential_configuration_ids`           | Appen använder den första som har formatet `dc+sd-jwt` |
-| `grants` – `authorization_code`          | ✅                                                     |
-| `grants` – pre-authorized code (`tx_code`) | ❌                                                   |
+| `grants` – `authorization_code`          | <span class="status status-yes" role="img" aria-label="Ja"></span>                                                     |
+| `grants` – pre-authorized code (`tx_code`) | <span class="status status-no" role="img" aria-label="Nej"></span>                                                   |
 
 ### 1.2 Pre-authorized code flow {#pre-authorized-code-flow}
 
@@ -82,8 +82,8 @@ Appen tar emot ett erbjudande om intyg (credential offer) via länkar med följa
 
 | Funktion                                   | Stöds                                        |
 | ------------------------------------------ | -------------------------------------------- |
-| Signerad metadata (`application/jwt`)      | ✅ Valideras mot tillitsankarna              |
-| Osignerad metadata (`application/json`)    | ✅ Godtas utan kontroll                      |
+| Signerad metadata (`application/jwt`)      | <span class="status status-yes" role="img" aria-label="Ja"></span> Valideras mot tillitsankarna              |
+| Osignerad metadata (`application/json`)    | <span class="status status-yes" role="img" aria-label="Ja"></span> Godtas utan kontroll                      |
 
 Appen föredrar signerad metadata.
 Utfärdarens certifikatkedja i `x5c`-headern ska sluta i ett [tillitsankare](../ordlista.md).
@@ -101,8 +101,8 @@ Saknas de, görs ingen kontroll.
 
 | Funktion                                   | Stöds                    |
 | ------------------------------------------ | ------------------------ |
-| Format `dc+sd-jwt`                         | ✅                       |
-| Format `mso_mdoc`                          | ❌                       |
+| Format `dc+sd-jwt`                         | <span class="status status-yes" role="img" aria-label="Ja"></span>                       |
+| Format `mso_mdoc`                          | <span class="status status-no" role="img" aria-label="Nej"></span>                       |
 
 ---
 
@@ -145,8 +145,8 @@ Om metadatan har ett `nonce_endpoint` hämtar appen en `c_nonce` därifrån och 
 
 | Funktion                                   | Stöds                                                          |
 | ------------------------------------------ | -------------------------------------------------------------- |
-| Proof type `jwt`                           | ✅ Utfärdaren måste ange stöd för det i `proof_types_supported` |
-| Andra proof types                          | ❌                                                             |
+| Proof type `jwt`                           | <span class="status status-yes" role="img" aria-label="Ja"></span> Utfärdaren måste ange stöd för det i `proof_types_supported` |
+| Andra proof types                          | <span class="status status-no" role="img" aria-label="Nej"></span>                                                             |
 
 Nyckelbeviset är en JWT.
 Dess header innehåller plånbokens publika nyckel (`jwk`), eller key attestation om den krävs.

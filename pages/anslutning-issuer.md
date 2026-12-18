@@ -66,9 +66,9 @@ Se [Begränsningar](#begränsningar) för mer information.
 
 | Vad du vill testa | Learning Credential | Egen intygstyp |
 | :--- | :--- | :--- |
-| Hämta intyget till plånboksappen | ✅ | ✅ |
-| Verifiera med Diggs FP | ✅ | ❌ |
-| Verifiera med en extern FP | ❌ | ❌ |
+| Hämta intyget till plånboksappen | <span class="status status-yes" role="img" aria-label="Ja"></span> | <span class="status status-yes" role="img" aria-label="Ja"></span> |
+| Verifiera med Diggs FP | <span class="status status-yes" role="img" aria-label="Ja"></span> | <span class="status status-no" role="img" aria-label="Nej"></span> |
+| Verifiera med en extern FP | <span class="status status-no" role="img" aria-label="Nej"></span> | <span class="status status-no" role="img" aria-label="Nej"></span> |
 
 En extern FP kan inte verifiera ett Learning Credential eller en egen intygstyp,
 eftersom registreringscertifikatet som Digg tillhandahåller bara täcker PID.

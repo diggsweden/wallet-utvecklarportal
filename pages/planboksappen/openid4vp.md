@@ -50,16 +50,16 @@ Observera att dokumentet inte är komplett och uppdateras löpande i takt med at
 
 | Parameter            | Stöds                                                                           |
 | -------------------- | ------------------------------------------------------------------------------- |
-| `dcql_query`         | ✅                                                                              |
-| `client_metadata`    | ✅                                                                              |
-| `request_uri_method` | ✅                                                                              |
-| `transaction_data`   | ❌                                                                              |
-| `verifier_info`      | ✅                                                                              |
-| `nonce`              | ✅                                                                              |
-| `scope`              | ❌                                                                              |
-| `response_mode`      | ✅                                                                              |
+| `dcql_query`         | <span class="status status-yes" role="img" aria-label="Ja"></span>                                                                              |
+| `client_metadata`    | <span class="status status-yes" role="img" aria-label="Ja"></span>                                                                              |
+| `request_uri_method` | <span class="status status-yes" role="img" aria-label="Ja"></span>                                                                              |
+| `transaction_data`   | <span class="status status-no" role="img" aria-label="Nej"></span>                                                                              |
+| `verifier_info`      | <span class="status status-yes" role="img" aria-label="Ja"></span>                                                                              |
+| `nonce`              | <span class="status status-yes" role="img" aria-label="Ja"></span>                                                                              |
+| `scope`              | <span class="status status-no" role="img" aria-label="Nej"></span>                                                                              |
+| `response_mode`      | <span class="status status-yes" role="img" aria-label="Ja"></span>                                                                              |
 | `client_id`          | Delvis – se [Client identifiers och prefixes](#client-identifiers-och-prefixes) |
-| `state`              | ✅                                                                              |
+| `state`              | <span class="status status-yes" role="img" aria-label="Ja"></span>                                                                              |
 
 ### 1.2 Scope values {#scope-values}
 
@@ -80,13 +80,13 @@ Appen stöder ej
 
 | Prefix                     | Stöds |
 | -------------------------- | ----- |
-| `redirect_uri`             | ❌    |
-| `openid_federation`        | ❌    |
-| `decentralized_identifier` | ❌    |
-| `verifier_attestation`     | ❌    |
-| `x509_san_dns`             | ✅    |
-| `x509_hash`                | ✅    |
-| `origin`                   | ❌    |
+| `redirect_uri`             | <span class="status status-no" role="img" aria-label="Nej"></span>    |
+| `openid_federation`        | <span class="status status-no" role="img" aria-label="Nej"></span>    |
+| `decentralized_identifier` | <span class="status status-no" role="img" aria-label="Nej"></span>    |
+| `verifier_attestation`     | <span class="status status-no" role="img" aria-label="Nej"></span>    |
+| `x509_san_dns`             | <span class="status status-yes" role="img" aria-label="Ja"></span>    |
+| `x509_hash`                | <span class="status status-yes" role="img" aria-label="Ja"></span>    |
+| `origin`                   | <span class="status status-no" role="img" aria-label="Nej"></span>    |
 
 ### 1.5 Request URI method POST {#request-uri-method-post}
 
@@ -107,13 +107,13 @@ Observera att appen endast stöder credentials med formatet `dc+sd-jwt`.
 
 | Parameter                              | Stöds                                    |
 | -------------------------------------- | ---------------------------------------- |
-| `id`                                   | ✅                                       |
+| `id`                                   | <span class="status status-yes" role="img" aria-label="Ja"></span>                                       |
 | `format`                               | Endast `dc+sd-jwt`                       |
-| `meta`                                 | ✅                                       |
-| `trusted_authorities`                  | ❌                                       |
+| `meta`                                 | <span class="status status-yes" role="img" aria-label="Ja"></span>                                       |
+| `trusted_authorities`                  | <span class="status status-no" role="img" aria-label="Nej"></span>                                       |
 | `require_cryptographic_holder_binding` | Appen tillhandahåller alltid key binding |
-| `claims`                               | ✅                                       |
-| `claim_sets`                           | ❌                                       |
+| `claims`                               | <span class="status status-yes" role="img" aria-label="Ja"></span>                                       |
+| `claim_sets`                           | <span class="status status-no" role="img" aria-label="Nej"></span>                                       |
 
 ### 2.2 Trusted authorities query {#trusted-authorities-query}
 
@@ -146,8 +146,8 @@ Appen stöder endast response type `vp_token`.
 
 | Response mode     | Stöds |
 | ----------------- | ----- |
-| `direct_post`     | ✅    |
-| `direct_post.jwt` | ✅    |
+| `direct_post`     | <span class="status status-yes" role="img" aria-label="Ja"></span>    |
+| `direct_post.jwt` | <span class="status status-yes" role="img" aria-label="Ja"></span>    |
 
 Vid `direct_post.jwt` krypterar appen svaret som en JWE.
 Verifieraren anger `alg` i sin JWK i
@@ -158,8 +158,8 @@ När både `A256GCM` och `A128GCM` erbjuds föredrar appen `A256GCM`.
 
 | JWE-parameter | Algoritmer | iOS | Android |
 | --- | --- | --- | --- |
-| `alg` | `ECDH-ES`, `ECDH-ES+A128KW`, `ECDH-ES+A192KW`, `ECDH-ES+A256KW` | ✅ | ✅ |
-| `enc` | `A128GCM`, `A256GCM` | ✅ | ✅ |
+| `alg` | `ECDH-ES`, `ECDH-ES+A128KW`, `ECDH-ES+A192KW`, `ECDH-ES+A256KW` | <span class="status status-yes" role="img" aria-label="Ja"></span> | <span class="status status-yes" role="img" aria-label="Ja"></span> |
+| `enc` | `A128GCM`, `A256GCM` | <span class="status status-yes" role="img" aria-label="Ja"></span> | <span class="status status-yes" role="img" aria-label="Ja"></span> |
 
 ---
 

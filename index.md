@@ -11,7 +11,7 @@ title: Wallet Utvecklarportal
 
 <div class="card important" role="note">
   <main>
-  <span class="icon">⚠️</span><strong>Viktig information om testdata
+  <span class="icon icon-warning" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.6" r="1" fill="currentColor" stroke="none"/></svg></span><strong>Viktig information om testdata
   och Testplattform för digital identitetsplånbok</strong>
   <p>Denna utvecklarportal
   och Testplattform för digital identitetsplånbok
@@ -48,27 +48,35 @@ När er organisation har godkänt användarvillkoren får ni tillgång till plå
 För att kunna följa instruktionerna på denna sida och integrera mot Testplattform för digital identitetsplånbok behöver
 du:
 
-* En miljö för att köra **Docker-containrar** (om du vill sätta upp en egen förlitande part).
+* En miljö för att köra **Docker-containrar** (om du vill sätta upp en egen förlitande part eller utfärdare).
 * En smartphone (**iOS eller Android**) för att testa mobilappen.
 
 ## Ekosystemets komponenter
 
-Det svenska plånbokssystemet består av fem centrala delar som samverkar för ett säkert informationsutbyte:
+Det svenska plånbokssystemet består av sex centrala delar som samverkar för ett säkert informationsutbyte:
 
 1. **Digital plånbok (EUDI Wallet)** – Den mobila appen där användaren lagrar och väljer att dela sina intyg.
-2. **PID-utfärdare** – Tjänsten som utfärdar och signerar det grundläggande identitetsintyget (PID) – i testplattformen tillhandahålls denna i dagsläget av Digg (i framtida produktion är det Polismyndigheten).
-    <div class="card info" role="note">
-      <span class="icon">ℹ️</span>
-      Vi använder enbart fiktiva identiteter med svenska testpersonnummer.
-    </div>
-3. **Förlitande part** – Den organisation eller tjänst som tar emot och verifierar intyg via en **Verifier Backend**.
-4. **Wallet Provider** – Leverantören som tillhandahåller plånboksinfrastrukturen och kommunikationsprotokollen.
-5. **Tillitsramverk** – Det regelverk och den tekniska infrastruktur (t.ex. tillitslistor) som säkerställer att alla
-   aktörer litar på varandra.
+2. **PID-utfärdare** – Tjänsten som utfärdar och signerar det grundläggande identitetsintyget (PID) – i testplattformen
+   tillhandahålls denna i dagsläget av Digg (i framtida produktion är det Polismyndigheten).
+
+<div class="card info" role="note">
+  <span class="icon icon-info" aria-hidden="true"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm10-50a6,6,0,0,1-6,6,14,14,0,0,1-14-14V128a2,2,0,0,0-2-2,6,6,0,0,1,0-12,14,14,0,0,1,14,14v40a2,2,0,0,0,2,2A6,6,0,0,1,138,168ZM116,84a12,12,0,1,1,12,12A12,12,0,0,1,116,84Z"/></svg></span>
+  Vi använder enbart fiktiva identiteter med svenska testpersonnummer.
+</div>
+
+<ol start="3">
+  <li><strong>Övriga utfärdare</strong> – Tjänster som utfärdar andra attributsintyg till plånboken än PID.
+    Testplattformen har ännu ingen registerförvaltare, se <a href="{{ '/pages/anslutning-issuer.html#begränsningar' | relative_url }}">Anslut som utfärdare</a>.</li>
+  <li><strong>Förlitande part</strong> – Den organisation eller tjänst som tar emot och verifierar intyg från plånboken,
+    se <a href="{{ '/pages/anslutning-fp.html' | relative_url }}">Anslut som förlitande part</a>.</li>
+  <li><strong>Wallet Provider</strong> – Leverantören som tillhandahåller plånboksinfrastrukturen och kommunikationsprotokollen.</li>
+  <li><strong>Tillitsramverk</strong> – Det regelverk och den tekniska infrastruktur (t.ex. tillitslistor) som säkerställer att alla
+    aktörer litar på varandra.</li>
+</ol>
 
 <figure style="text-align: center;">
-  <img src="{{ site.baseurl }}/assets/images/diagrams/ecosystem-overview.png" alt="Översikt av ekosystemet" width="800" style="display: block; margin: 0 auto;">
-  <figcaption style="font-style: italic; font-size: 0.9em; color: #666; margin-top: 0.5em;">Översikt av ekosystemets komponenter och deras samspel. Inkluderar Digital plånbok, PID-utfärdare, Förlitande part, Wallet Provider och Tillitsramverk.</figcaption>
+  <img src="{{ site.baseurl }}/assets/images/diagrams/ecosystem-overview.png" alt="Översikt av ekosystemet" style="display: block; width: 100%; height: auto;">
+  <figcaption>Översikt av ekosystemets komponenter och deras samspel. Inkluderar Digital plånbok, PID-utfärdare, Övriga utfärdare, Förlitande part, Wallet Provider och Tillitsramverk.</figcaption>
 </figure>
 
 ---

@@ -52,5 +52,6 @@ allowed_elements = [
     "p",
     "span",
     "strong",
+    "svg",
     "ul"
 ]
