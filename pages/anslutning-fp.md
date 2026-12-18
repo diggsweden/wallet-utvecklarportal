@@ -15,7 +15,7 @@ En förlitande part (FP) är den organisation eller tjänst som tar emot och ver
 plånbok.
 Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md).
 
-> **Obs:** Denna anslutningsguide avser **Diggs plånboksapp**
+> **Obs:** Denna anslutningsguide avser **DMY:s plånboksapp**
 > som använder sig av **Testplattform för digital identitetsplånbok**
 > för test och utveckling.
 
@@ -30,7 +30,7 @@ Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md
 - **OpenID4VP-stöd:** Er tjänst följer OpenID4VP (se vad vår app stödjer under
   [Stöd för OpenID4VP](planboksappen/openid4vp.md)).
 
-- **Åtkomstcertifikat och registreringscertifikat från Digg:** FP:n behöver ett åtkomstcertifikat för att signera
+- **Åtkomstcertifikat och registreringscertifikat från DMY:** FP:n behöver ett åtkomstcertifikat för att signera
   förfrågningar och ett registreringscertifikat att skicka med i dem.
 
 - **Nätverksåtkomst:** Åtkomst till Testplattform för digital identitetsplånbok (publik på internet) från app och
@@ -57,7 +57,7 @@ Vill du utfärda attributsintyg, se [Anslut som utfärdare](anslutning-issuer.md
 
 ## Hämta och konfigurera certifikat
 
-Digg tillhandahåller publikt certifikatmaterial för anslutning till testplattformen.
+DMY tillhandahåller publikt certifikatmaterial för anslutning till testplattformen.
 De CA:er som utfärdar materialet är betrodda via
 [testplattformens LoTE](https://trust-source.interop.pub.testplattformen.wallet.digg.se/trust-source/signed/trusted-entities.json).
 
@@ -119,7 +119,7 @@ Framöver behöver ni beställa åtkomst- och registreringscertifikat för er eg
    - Öppna appen, välj **Hämta personuppgifter**, logga in mot utfärdaren med en testanvändare och spara ditt test-PID.
 2. **Starta presentation i er tjänst:**
    - Gå till er tjänst i en webbläsare och starta ett presentationsflöde.
-   - Skanna QR-koden eller öppna OpenID4VP-länken i telefonen för att öppna Diggs plånboksapp.
+   - Skanna QR-koden eller öppna OpenID4VP-länken i telefonen för att öppna DMY:s plånboksapp.
    - Granska de begärda uppgifterna i appen och tryck **Godkänn / Skicka**.
    - FP:ns callback tar emot presentationen och uppgifterna verifieras.
 
@@ -130,7 +130,7 @@ Framöver behöver ni beställa åtkomst- och registreringscertifikat för er eg
 ### Kontakt
 
 För tekniska frågor och hjälp med anslutningsprocessen och testplattformen, kontakta:
-[testplattform@digg.se](mailto:testplattform@digg.se)
+[testplattform@dmy.se](mailto:testplattform@dmy.se)
 
 ### Dokumentation och specifikationer
 
@@ -138,6 +138,6 @@ För en djupare förståelse av plånbokssystemet:
 
 - **Huvudprojekt:** [diggsweden/wallet-ecosystem](https://github.com/diggsweden/wallet-ecosystem),
   med Compose-filer för att starta plånboksmiljöns tjänster lokalt.
-  Där finns bland annat Diggs förlitande part i testplattformen (`demo-verifier`) och EU:s referensverifierare.
+  Där finns bland annat DMY:s förlitande part i testplattformen (`demo-verifier`) och EU:s referensverifierare.
 - **Tekniska standarder:** [Standarder & Profiler](standarder-och-profiler.md) (OpenID4VP, OpenID4VCI, SD-JWT VC).
 - **EUDIW-dokumentation:** [eudi-doc-architecture-and-reference-framework](https://eudi.dev/latest/)

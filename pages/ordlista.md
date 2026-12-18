@@ -31,7 +31,7 @@ Attributsintyg (Electronic Attestation of Attributes, EAA)
 : **Källa:** [EUDI ARF, bilaga 1 – Definitions](https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/)
 
 Certifikatmaterial
-: Det som Digg tillhandahåller för att ansluta en förlitande part eller utfärdare till testplattformen:
+: Det som DMY tillhandahåller för att ansluta en förlitande part eller utfärdare till testplattformen:
   ett åtkomstcertifikat och ett registreringscertifikat.
   För förlitande parter levereras åtkomstcertifikatet i en `.p12`-fil,
   tillsammans med dess privata nyckel och certifikatkedja.
@@ -99,7 +99,7 @@ PID-utfärdare (PID Issuer)
 : Den centrala tjänst som utfärdar och signerar användarens grundläggande identitetsdata (PID) till plånboken.
   ARF kallar rollen *PID Provider*, officiellt tillhandahållare av personidentifieringsuppgifter.
   I den framtida svenska produktionsmiljön är det Polismyndigheten som är PID-utfärdare (via den statliga
-  e-legitimationen Sverige-id), men i testplattformen tillhandahålls denna tjänst i dagsläget av Digg.
+  e-legitimationen Sverige-id), men i testplattformen tillhandahålls denna tjänst i dagsläget av DMY.
 : **Källa:**
   [EUDI ARF, avsnitt 3.4 – Person Identification Data (PID) Providers](https://eudi.dev/3.0.0/main/03-roles-within-the-eudi-wallet-ecosystem/#34-person-identification-data-pid-providers)
 
@@ -137,8 +137,8 @@ SD-JWT VC
   [EUDI Standards and Technical Specifications](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications)
 
 Testplattform för digital identitetsplånbok
-: Den testplattform som tillhandahålls av Digg där utvecklare och förlitande parter kan bygga och testa
-  interoperabilitet för sina tjänster i en säker och isolerad miljö.
+: Den testplattform som tillhandahålls av DMY där utvecklare och förlitande parter kan bygga och testa interoperabilitet
+  för sina tjänster i en säker och isolerad miljö.
   Även kallad "testplattformen".
 
 Tillitsankare (Trust Anchor)

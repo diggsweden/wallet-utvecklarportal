@@ -21,7 +21,7 @@ title: Wallet Utvecklarportal
     <li><strong>Endast fiktiv testdata:</strong>
     Testplattformen och alla testflöden använder uteslutande fiktiv testdata.</li>
     <li><strong>Inga verkliga personuppgifter:</strong> Miljön får under inga omständigheter användas med verkliga personuppgifter eller produktionsdata.</li>
-    <li><strong>Ej i produktion:</strong> Testtjänsterna (såsom Diggs test-PID-utfärdare och testplånbok) är inte produktionssatta tjänster och representerar inte en skarp driftsättning eller färdiga produktionsmiljöer.</li>
+    <li><strong>Ej i produktion:</strong> Testtjänsterna (såsom Digitaliseringsmyndighetens (DMY) test-PID-utfärdare och testplånbok) är inte produktionssatta tjänster och representerar inte en skarp driftsättning eller färdiga produktionsmiljöer.</li>
   </ul>
   </main>
 </div>
@@ -56,7 +56,7 @@ du:
 Det svenska plånbokssystemet består av fem centrala delar som samverkar för ett säkert informationsutbyte:
 
 1. **Digital plånbok (EUDI Wallet)** – Den mobila appen där användaren lagrar och väljer att dela sina intyg.
-2. **PID-utfärdare** – Tjänsten som utfärdar och signerar det grundläggande identitetsintyget (PID) – i testplattformen tillhandahålls denna i dagsläget av Digg (i framtida produktion är det Polismyndigheten).
+2. **PID-utfärdare** – Tjänsten som utfärdar och signerar det grundläggande identitetsintyget (PID) – i testplattformen tillhandahålls denna i dagsläget av DMY (i framtida produktion är det Polismyndigheten).
     <div class="card info" role="note">
       <span class="icon">ℹ️</span>
       Vi använder enbart fiktiva identiteter med svenska testpersonnummer.
@@ -89,4 +89,4 @@ Det svenska plånbokssystemet består av fem centrala delar som samverkar för e
 
 ---
 
-*Har du frågor? Kontakta oss på [testplattform@digg.se](mailto:testplattform@digg.se).*
+*Har du frågor? Kontakta oss på [testplattform@dmy.se](mailto:testplattform@dmy.se).*

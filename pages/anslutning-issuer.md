@@ -13,11 +13,11 @@ description: Anslut en utfärdare av attributsintyg till testplattformen. Krav, 
 **Roll:** Denna guide riktar sig till **utfärdare** som vill ansluta sin tjänst för attributsintyg till det svenska
 plånbokssystemet.
 En utfärdare är den organisation eller tjänst som utfärdar digitala intyg till användarens plånbok.
-Guiden avser **Diggs plånboksapp** och **testplattformen** för test och utveckling.
+Guiden avser **DMY:s plånboksapp** och **testplattformen** för test och utveckling.
 Guiden beskriver [typerna av utfärdande](#typer-av-utfärdande),
 [stöd för utfärdande i testplattformen](#stöd-för-utfärdande-i-testplattformen) och [hur du ansluter](#så-ansluter-du).
 Vill du verifiera intyg som förlitande part (FP), se [Anslut som förlitande part](anslutning-fp.md).
-I testplattformen finns också Diggs förlitande part (`demo-verifier`), nedan kallad Diggs FP.
+I testplattformen finns också DMY:s förlitande part (`demo-verifier`), nedan kallad DMY:s FP.
 Det är en testtjänst som du kan använda för att verifiera intyg.
 
 ---
@@ -67,11 +67,11 @@ Se [Begränsningar](#begränsningar) för mer information.
 | Vad du vill testa | Learning Credential | Egen intygstyp |
 | :--- | :--- | :--- |
 | Hämta intyget till plånboksappen | ✅ | ✅ |
-| Verifiera med Diggs FP | ✅ | ❌ |
+| Verifiera med DMY:s FP | ✅ | ❌ |
 | Verifiera med en extern FP | ❌ | ❌ |
 
 En extern FP kan inte verifiera ett Learning Credential eller en egen intygstyp,
-eftersom registreringscertifikatet som Digg tillhandahåller bara täcker PID.
+eftersom registreringscertifikatet som DMY tillhandahåller bara täcker PID.
 Se [Varför kan inte alla intyg verifieras?](#varför-kan-inte-alla-intyg-verifieras).
 
 Du hämtar intyget till appen från din egen utfärdare, se [Så ansluter du](#så-ansluter-du).
@@ -80,9 +80,9 @@ Om du funderar på hur du testar PID, se [Prova plånboksappen](planboksappen/pr
 ### Begränsningar
 
 - **Verifiering.**
-  Diggs FP stödjer bara PID och Learning Credential, och ett intyg av en egen typ kan inte presenteras.
+  DMY:s FP stödjer bara PID och Learning Credential, och ett intyg av en egen typ kan inte presenteras.
   Ett Learning Credential från en egen utfärdare kan verifieras i
-  [Jobbcentralen i Diggs FP](https://wallet-verifier-test-web.interop.pub.testplattformen.wallet.digg.se/demo-verifier/jobbcentralen)
+  [Jobbcentralen i DMY:s FP](https://wallet-verifier-test-web.interop.pub.testplattformen.wallet.digg.se/demo-verifier/jobbcentralen)
   om det är signerat med certifikatmaterialet för utfärdare och har VCT `urn:eu.europa.ec.eudi:learning:credential:1`
   samt attributen `given_name`, `family_name`, `achievement_title` och `assessment_grade`.
   Se [Varför kan inte alla intyg verifieras?](#varför-kan-inte-alla-intyg-verifieras).
@@ -92,7 +92,7 @@ Om du funderar på hur du testar PID, se [Prova plånboksappen](planboksappen/pr
   Certifikatmaterialet ersätter registreringen i testplattformen.
 - **Intygen är betrodda som PID.**
   CA:n för signeringscertifikatet finns i tillitslistan under tjänstetypen för PID-utfärdare.
-  Det gäller även Diggs exempelintyg, som är signerat med PID-utfärdarens nyckel.
+  Det gäller även DMY:s exempelintyg, som är signerat med PID-utfärdarens nyckel.
   Tillitslistan har ingen tjänstetyp för utfärdare av andra typer av attributsintyg.
 - **Publik signeringsnyckel.**
   Alla som hämtar certifikatmaterialet kan signera intyg, även PID,
@@ -108,11 +108,11 @@ Två saker avgör om ett intyg kan verifieras:
 - **FP:s registreringscertifikat måste täcka intygstypen.**
   Appen kräver ett registreringscertifikat i varje förfrågan och avvisar förfrågan om typen eller claims inte täcks,
   till exempel med "Credential type of query … is not registered".
-  Certifikaten som Digg tillhandahåller för FP gäller bara PID.
+  Certifikaten som DMY tillhandahåller för FP gäller bara PID.
   Jobbcentralen kan begära Learning Credential,
-  men Digg tillhandahåller för tillfället inget sådant certifikat för externa FP.
+  men DMY tillhandahåller för tillfället inget sådant certifikat för externa FP.
 - **FP:n måste lita på utfärdarens CA.**
-  Diggs FP godtar intyg som är signerade med certifikatmaterialet för utfärdare,
+  DMY:s FP godtar intyg som är signerade med certifikatmaterialet för utfärdare,
   eftersom dess CA ligger i tillitslistan under tjänstetypen för PID-utfärdare.
 
 Båda hänger ihop med att det ännu inte finns något register där externa parter kan registrera sina tjänster och få ut
@@ -130,8 +130,8 @@ certifikat.
 - **OpenID4VCI-stöd:** Din tjänst följer OpenID4VCI med authorization code (se vad appen stödjer under
   [OpenID4VCI-stöd](planboksappen/openid4vci.md)).
 - **Intygsformat:** Intyget utfärdas som `dc+sd-jwt`, se [Steg 4](#steg-4-definiera-intyget).
-- **Certifikatmaterial från Digg:** Utfärdaren behöver en signeringsnyckel med certifikat för att signera intygen och
-  sin metadata, och ett registreringscertifikat att skicka med i metadatan.
+- **Certifikatmaterial från DMY:** Utfärdaren behöver en signeringsnyckel med certifikat för att signera intygen och sin
+  metadata, och ett registreringscertifikat att skicka med i metadatan.
   Plånboksappen godtar även osignerad metadata och metadata utan registreringscertifikat,
   se [OpenID4VCI-stöd](planboksappen/openid4vci.md#signerad-metadata).
   Ett registreringscertifikat som skickas med behöver vara betrott via tillitslistan och giltigt,
@@ -144,7 +144,7 @@ certifikat.
 
 ### Steg 2: Hämta certifikatmaterialet
 
-Digg tillhandahåller publikt certifikatmaterial för alla utfärdare i testplattformen.
+DMY tillhandahåller publikt certifikatmaterial för alla utfärdare i testplattformen.
 CA:n som utfärdat signeringscertifikatet finns i
 [testplattformens tillitslista (LoTE)](https://trust-source.interop.pub.testplattformen.wallet.digg.se/trust-source/signed/trusted-entities.json),
 under tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`.
@@ -161,7 +161,7 @@ under tjänstetypen `http://uri.etsi.org/19602/SvcType/PID/Issuance`.
   Lägg det i utfärdarens metadata, i `issuer_info`, med format `registration_cert`.
 
 Certifikatmaterialet delas av alla som testar.
-Digg kan byta ut det genom att materialet eller tillitslistan uppdateras.
+DMY kan byta ut det genom att materialet eller tillitslistan uppdateras.
 Om det sker kan appen sluta ta emot intyg som är signerade med den gamla nyckeln,
 och en FP kan sluta betro redan utfärdade intyg.
 
@@ -234,7 +234,7 @@ Intyget ska nu synas i appen.
 ### Kontakt
 
 För tekniska frågor och hjälp med anslutningsprocessen och testplattformen, kontakta:
-[testplattform@digg.se](mailto:testplattform@digg.se)
+[testplattform@dmy.se](mailto:testplattform@dmy.se)
 
 ### Dokumentation och specifikationer
 
