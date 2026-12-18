@@ -59,6 +59,13 @@ body {
     align-items: center;
     gap: 28px;
 
+    // Slate sets `#header_wrap .inner { padding: 50px 10px 30px }`, which wins over the
+    // shorthand above; align the logo with the page content (banner text) horizontally.
+    &.inner {
+      padding-left: 25px;
+      padding-right: 25px;
+    }
+
     #logo_home_link {
       display: inline-block;
       width: 164px;
@@ -87,6 +94,11 @@ body {
     @media (max-width: 768px) {
       padding: 12px 16px;
       gap: 16px;
+
+      &.inner {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
 
       #logo_home_link {
         width: 140px;
