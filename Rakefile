@@ -23,6 +23,19 @@ task :diagrams do
   File.write(config_file, config)
   background = scss_vars.fetch('bg-sand')
 
+  # Make the headless Chrome used by mmdc find Inter without a system-wide install:
+  # a private fontconfig that adds _mermaid/fonts on top of the system configuration.
+  fonts_conf = File.join(Dir.tmpdir, 'mermaid-fonts.conf')
+  File.write(fonts_conf, <<~XML)
+    <?xml version="1.0"?>
+    <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+    <fontconfig>
+      <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
+      <dir>#{File.expand_path('_mermaid/fonts')}</dir>
+      <cachedir>#{File.join(Dir.tmpdir, 'mermaid-fontconfig-cache')}</cachedir>
+    </fontconfig>
+  XML
+  ENV['FONTCONFIG_FILE'] = fonts_conf
   
   Dir.glob("#{mermaid_dir}/*.mmd").each do |mmd_file|
     output_file = File.join(output_dir, File.basename(mmd_file, '.mmd') + '.png')

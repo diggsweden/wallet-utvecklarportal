@@ -10,11 +10,6 @@ logo: /assets/images/dmy_logo_navy.svg
 # Site settings
 lang: sv-SE
 
-# Google Fonts
-google_fonts:
-  - family: Ubuntu
-    weights: [400, 700]
-
 # Exclude files from the final site
 exclude:
   - DEVELOPMENT.md

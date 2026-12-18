@@ -1,7 +1,7 @@
 {
   "theme": "base",
   "themeVariables": {
-    "fontFamily": "Ubuntu, Arial, sans-serif",
+    "fontFamily": "Inter, Arial, sans-serif",
     "fontSize": "14px",
     "background": "$bg-sand",
     "primaryColor": "$bg-white",
