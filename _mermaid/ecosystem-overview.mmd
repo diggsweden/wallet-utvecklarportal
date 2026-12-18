@@ -1,25 +1,24 @@
-%% SPDX-FileCopyrightText: 2026 Digg - Agency for Digital Government
-%%
-%% SPDX-License-Identifier: EUPL-1.2
-
 flowchart TD
+%% SPDX-FileCopyrightText: 2026 Digg - Agency for Digital Government
+%% SPDX-License-Identifier: EUPL-1.2
     subgraph Issuers["Utfärdare"]
         A["2. PID-utfärdare"]
-        B["Övriga Attesteringsutfärdare (kommande)"]
+        B["3. Övriga utfärdare"]
     end
 
     subgraph RelyingParties["Förlitande parter"]
-        C["3. Förlitande part"]
-        D["Övriga förlitande parter (kommande)"]
+        C["4. Förlitande part"]
     end
 
-    E["4. Wallet Provider"]
+    E["5. Wallet Provider"]
     F["1. Svenska statliga plånboken (Digital plånbok)"]
-    G["5. Tillitsramverk"]
+    G["6. Tillitsramverk"]
 
     A -->|Utfärdar attesteringar till| F
+    B -->|Utfärdar attributsintyg till| F
     E -->|Levererar WIA/KA| F
     F -->|Presenterar attribut för| C
     G -->|Säkerställer tillit| A
     G -->|Säkerställer tillit| E
+    G -->|Säkerställer tillit| B
     G -->|Säkerställer tillit| C

@@ -1,5 +1,22 @@
 {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Ubuntu, Arial, sans-serif",
+    "fontSize": "14px",
+    "background": "$bg-sand",
+    "primaryColor": "$bg-white",
+    "primaryBorderColor": "$divider",
+    "primaryTextColor": "$navy",
+    "lineColor": "$divider",
+    "clusterBkg": "$bg-info",
+    "clusterBorder": "$diagram-border",
+    "edgeLabelBackground": "$bg-sand",
+    "titleColor": "$text-info"
+  },
+  "themeCSS": ".node rect { rx: 7px; ry: 7px; stroke-width: 1px; } .nodeLabel, .nodeLabel p { font-weight: 600 !important; color: $navy !important; } .nodeLabel small { font-weight: 400 !important; font-size: 12px; color: $text-info !important; } .node text, .node tspan, .node .label text, .node .label tspan { font-weight: 600 !important; fill: $navy; } .cluster rect { rx: 9px; ry: 9px; stroke-width: 1px; } .cluster text, .cluster tspan, .cluster-label text, .cluster-label tspan { font-weight: 700 !important; fill: $text-info; } .flowchart-link { stroke-width: 1.6px; } .edgeLabel, .edgeLabel text, .edgeLabel p { fill: $text-muted; color: $text-muted; font-size: 12px; font-weight: 400; } .edgeLabel rect { fill: $bg-sand; opacity: 1; } .marker { fill: $divider; stroke: $divider; }",
   "flowchart": {
-    "htmlLabels": false
+    "htmlLabels": false,
+    "curve": "basis",
+    "padding": 14
   }
 }

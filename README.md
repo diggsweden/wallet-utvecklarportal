@@ -22,8 +22,13 @@ Mermaid-diagram lagras i `_mermaid/` som `.mmd`-filer och renderas till önskat 
 
 ### Lägg till nytt diagram
 
-1. Lägg till `.mmd`-fil i `_mermaid/`
+1. Lägg till `.mmd`-fil i `_mermaid/`. Bilden får samma namn, till exempel `_mermaid/ecosystem-overview.mmd` blir
+   `assets/images/diagrams/ecosystem-overview.png`.
 2. Kör `rake diagrams`
+
+> [!NOTE]
+> Lägg licensraderna (`%% SPDX-...`) *efter* första raden (`flowchart TD`). Mermaid CLI klarar inte kommentarer före
+> diagramtypen.
 
 ### Generera om alla diagram
 
