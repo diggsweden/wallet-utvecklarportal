@@ -43,7 +43,7 @@ Kontakta kontaktpersonen för plånbokstestning i din organisation och ange vilk
 
 - **Android:** Meddela att du vill testa Android-klienten och ange e-postadressen som är kopplad till Google-kontot på
   din telefon.
-  Kontaktpersonen anmäler adressen till Digg och skickar inbjudningslänken när du har registrerats som testanvändare.
+  Kontaktpersonen anmäler adressen till DMY och skickar inbjudningslänken när du har registrerats som testanvändare.
 
 **Systemkrav:** Appen kräver **iOS 17.6 eller senare** respektive **Android 12 (API-nivå 31) eller senare**.
 Kontrollera att din telefon uppfyller kraven innan du begär åtkomst.
@@ -70,7 +70,7 @@ När du öppnar appen första gången behöver du konfigurera den och ladda den 
 3. **Bekräfta PIN-koden** genom att ange samma kod igen och klicka på **Nästa**.
 4. Nu är det dags att ladda på en PID i plånboken.
    Klicka på **Begär personuppgifter**.
-5. Klicka på **Logga in** för att identifiera dig mot Diggs test-PID-utfärdare.
+5. Klicka på **Logga in** för att identifiera dig mot DMY:s test-PID-utfärdare.
 6. Välj en av de fördefinierade testanvändarna i listan och genomför inloggningen.
 7. Ditt hämtade attributsintyg visas på skärmen.
    Granska uppgifterna och klicka på **Godkänn** längst ner på sidan.
@@ -81,8 +81,8 @@ När du öppnar appen första gången behöver du konfigurera den och ladda den 
 
 ### 4. Testa att använda din PID (Vaccincentralen)
 
-För att testa hur plånboksappen kan användas för att logga in eller dela uppgifter med en webbplats har Digg satt upp
-ett testverktyg kallat **Vaccincentralen**.
+För att testa hur plånboksappen kan användas för att logga in eller dela uppgifter med en webbplats har DMY satt upp ett
+testverktyg kallat **Vaccincentralen**.
 
 Du kan utföra testet på två olika sätt:
 
@@ -121,4 +121,4 @@ Du kan utföra testet på två olika sätt:
 ## Återkoppling och Support
 
 - Vid frågor, feedback eller tekniska problem,
-  kontakta utvecklingsteamet på [testplattform@digg.se](mailto:testplattform@digg.se).
+  kontakta utvecklingsteamet på [testplattform@dmy.se](mailto:testplattform@dmy.se).
